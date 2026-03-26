@@ -5,30 +5,134 @@ import Link from "next/link"
 
 const projects = [
   {
-    title: "Enterprise Automation Platform",
+    title: "Month-End Reporting Transformation",
     company: "Solairus Aviation",
     description:
-      "Designed and implemented a comprehensive automation platform that streamlined operations across finance, compliance, and identity management. The solution integrated with existing enterprise systems via API-driven architecture.",
-    technologies: ["Python", "REST APIs", "UiPath", "SQL", "Cloud Workflows"],
+      "Took ownership of a failing, undocumented enterprise reporting process and transformed it into a robust, scalable automation. Reconstructed missing logic, migrated legacy components to modern Chrome-based automation, and optimized Excel automation stability via framework tuning.",
+    technologies: ["Blue Prism", "Excel Automation", "Process Re-engineering", "Chrome Automation"],
     outcomes: [
-      "Generated six-figure annual cost savings",
-      "Reduced manual processing time by 80%",
-      "Improved data accuracy and compliance",
+      "Reduced runtime from ~2 weeks to ~6 hours (~98% improvement)",
+      "Delivered urgent production run within 12 hours during refactor",
+      "Created fully documented, supportable system",
     ],
     featured: true,
+  },
+  {
+    title: "Certify Feed Report Pipeline",
+    company: "Solairus Aviation",
+    description:
+      "Redesigned a critical daily financial reporting pipeline to dramatically improve speed and reliability. Replaced legacy Excel dependencies with API/database-driven architecture, built failover mechanisms, and implemented automated FTP uploads with stakeholder notifications.",
+    technologies: ["Blue Prism", "REST APIs", "SQL", "FTP Automation", "Data Pipelines"],
+    outcomes: [
+      "Reduced runtime from 10-15 minutes to ~40-55 seconds",
+      "Eliminated manual bottlenecks and increased system resilience",
+      "Delivered scalable, modernized reporting pipeline",
+    ],
+    featured: true,
+  },
+  {
+    title: "Flight Log Verification System",
+    company: "Solairus Aviation",
+    description:
+      "Engineered a mission-critical automation for validating aviation flight logs, ensuring compliance, accuracy, and synchronization across operational systems. Diagnosed and resolved a critical stack overflow issue by re-architecting recursive logic into optimized structures.",
+    technologies: ["Blue Prism", "Avianis Integration", "API-driven Architecture", "Compliance Systems"],
+    outcomes: [
+      "Eliminated execution failures and recursion risks",
+      "Increased throughput for compliance-critical workflow",
+      "Ensured consistent and auditable verification processes",
+    ],
+    featured: true,
+  },
+  {
+    title: "HR Identity Integration Pipeline",
+    company: "Solairus Aviation",
+    description:
+      "Engineered a scalable integration pipeline to synchronize HRIS and identity systems (Paycom to Okta). Designed handling for 6 distinct exception classes and replaced inefficient logic with indexed filtering algorithms to solve performance bottlenecks.",
+    technologies: ["Blue Prism", "Okta API", "Paycom Integration", "Data Transformation"],
+    outcomes: [
+      "Reduced runtime from 6-7 minutes to ~30-45 seconds",
+      "Improved compliance and downstream data quality",
+      "Created reusable integration architecture for HR systems",
+    ],
+    featured: true,
+  },
+  {
+    title: "Benefits Billing & Reconciliation Engine",
+    company: "Solairus Aviation",
+    description:
+      "Built a precision-focused automation to eliminate reconciliation errors and improve financial oversight. Compared provider invoices with Paycom reports, flagged discrepancies, and automated exception routing for targeted resolution.",
+    technologies: ["Blue Prism", "Paycom", "Financial Reconciliation", "Data Validation"],
+    outcomes: [
+      "Generated ~$30K annual savings",
+      "Eliminated recurring reconciliation errors",
+      "Reduced manual review workload significantly",
+    ],
+    featured: false,
+  },
+  {
+    title: "Fatigue Meter Safety Analytics",
+    company: "Solairus Aviation",
+    description:
+      "Developed a data-driven automation enhancing operational safety by proactively identifying fatigue risks across flight crews. Integrated with Pulsar FatigueMeter API for real-time risk analysis and generated actionable reports for leadership.",
+    technologies: ["Blue Prism", "Pulsar API", "Predictive Analytics", "Safety Compliance"],
+    outcomes: [
+      "Enabled proactive fatigue risk mitigation",
+      "Improved scheduling decisions and safety compliance",
+      "Transformed raw data into operational intelligence",
+    ],
+    featured: false,
+  },
+  {
+    title: "Reflective Process Cost Optimization",
+    company: "Solairus Aviation",
+    description:
+      "Led a critical system migration that directly reduced operational costs and improved data integrity. Built peer-to-peer FTP architecture, resolved UUID mismatches across systems, and automated user lifecycle management.",
+    technologies: ["Blue Prism", "FTP Architecture", "UUID Resolution", "User Lifecycle Management"],
+    outcomes: [
+      "Delivered ~$42K annual savings",
+      "Reduced active users from ~1,100 to 857",
+      "Created standardized, auditable HR data pipeline",
+    ],
+    featured: false,
+  },
+  {
+    title: "Taleo to ICIMS Migration",
+    company: "Solairus Aviation",
+    description:
+      "Executed a high-pressure, large-scale data migration (~100K records) under extreme time constraints. Processed thousands of compressed files, reconstructed datasets, cross-referenced attachments, and implemented tracking for data integrity.",
+    technologies: ["Blue Prism", "Data Migration", "File Processing", "ICIMS Integration"],
+    outcomes: [
+      "Migrated ~100,000 records with ~99.6% success rate",
+      "Delivered within ~1.5 days despite fragmented sources",
+      "Ensured auditability and clean transition to ICIMS",
+    ],
+    featured: false,
+  },
+  {
+    title: "Conformity Search Document Engine",
+    company: "Solairus Aviation",
+    description:
+      "Built a scalable automation to perform high-volume, structured searches across aviation documentation. Automated Adobe Acrobat workflows, extracted results into structured CSV outputs, and enabled parallel processing for multi-file handling.",
+    technologies: ["Blue Prism", "Adobe Acrobat", "Document Intelligence", "Parallel Processing"],
+    outcomes: [
+      "Reduced manual document validation effort dramatically",
+      "Delivered fast, auditable, repeatable reporting",
+      "Increased accuracy in compliance verification workflows",
+    ],
+    featured: false,
   },
   {
     title: "Business Process Automation Suite",
     company: "Spark Byte Solutions",
     description:
-      "Built scalable, production-grade automation solutions for enterprise clients. Focused on workflow optimization across finance and operations, delivering measurable ROI through strategic technical implementation.",
-    technologies: ["RPA", "API Integration", "Python", "Database Systems"],
+      "Built scalable, production-grade automation and AI-powered solutions for enterprise clients. Focused on workflow optimization across finance and operations, delivering measurable ROI through strategic technical implementation.",
+    technologies: ["RPA", "AI Integration", "Python", "LLMs", "Database Systems"],
     outcomes: [
       "Delivered solutions to Fortune 500 companies",
       "Achieved rapid time-to-value for clients",
       "Built reusable automation frameworks",
     ],
-    featured: true,
+    featured: false,
   },
   {
     title: "RPA Sales Demonstration Platform",
@@ -41,7 +145,7 @@ const projects = [
       "Contributed to nationwide adoption",
       "Supported Fortune 500 client wins",
     ],
-    featured: true,
+    featured: false,
   },
   {
     title: "Robotics System Architecture",
@@ -66,19 +170,6 @@ const projects = [
       "Improved UX by 52%",
       "Enabled real-time data monitoring",
       "Integrated hardware and software seamlessly",
-    ],
-    featured: false,
-  },
-  {
-    title: "E-Commerce Platform Optimization",
-    company: "Beldolceamore EC",
-    description:
-      "Developed and optimized a full-stack e-commerce platform with focus on user experience and conversion optimization. Built robust database systems to support transactions and reporting.",
-    technologies: ["Full-Stack", "Database Administration", "UX Design"],
-    outcomes: [
-      "Increased conversion rates by 6%",
-      "Built scalable transaction system",
-      "Improved reporting capabilities",
     ],
     featured: false,
   },

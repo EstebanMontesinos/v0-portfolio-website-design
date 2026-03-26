@@ -1,6 +1,16 @@
-import { Code, Database, Cpu, Cloud, Workflow, Shield } from "lucide-react"
+import { Code, Database, Cpu, Cloud, Workflow, Shield, Brain, Sparkles } from "lucide-react"
 
 const skillCategories = [
+  {
+    icon: Brain,
+    title: "AI & Machine Learning",
+    skills: ["LLMs", "Prompt Engineering", "AI Agents", "AI Integration", "Applied ML"],
+  },
+  {
+    icon: Sparkles,
+    title: "Intelligent Automation",
+    skills: ["RPA", "Workflow Automation", "Data Pipelines", "Cloud AI Solutions"],
+  },
   {
     icon: Code,
     title: "Languages",
@@ -17,14 +27,9 @@ const skillCategories = [
     skills: ["Full-Stack Development", "System Design", "REST APIs", "Microservices"],
   },
   {
-    icon: Workflow,
-    title: "Automation",
-    skills: ["RPA", "Workflow Automation", "API Integration", "Cloud Workflows"],
-  },
-  {
     icon: Cloud,
     title: "Data & Cloud",
-    skills: ["Database Administration", "Data Modeling", "Git", "Digital Transformation"],
+    skills: ["Database Administration", "Data Modeling", "Cloud Workflows", "Digital Transformation"],
   },
   {
     icon: Shield,
