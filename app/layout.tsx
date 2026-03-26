@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Software Engineer & Business Consultant | Portfolio',
-  description: 'Senior Software Engineer and Business Consultant with 6+ years of experience in automation, full-stack development, and system architecture. Delivering measurable business impact through end-to-end technology solutions.',
+  title: 'Esteban Montesinos | Software Engineer & Business Consultant',
+  description: 'Esteban Montesinos - Senior Software Engineer and Business Consultant with 6+ years of experience in AI integration, intelligent automation, full-stack development, and system architecture. Delivering measurable business impact through end-to-end technology solutions.',
   generator: 'v0.app',
   icons: {
     icon: [

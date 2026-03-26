@@ -9,14 +9,15 @@ export function HeroSection() {
           <div className="space-y-8">
             <div className="space-y-4">
               <p className="text-primary font-medium tracking-wide uppercase text-sm">
-                Software Engineer & Consultant
+                Software Engineer & Business Consultant
               </p>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground text-balance">
-                Building Technology That Drives Business Results
+                Esteban Montesinos
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">
-                6+ years crafting end-to-end solutions in automation, full-stack development, 
-                and system architecture. Transforming complex challenges into measurable success.
+                6+ years crafting end-to-end solutions in AI integration, intelligent automation, 
+                full-stack development, and system architecture. Transforming complex challenges 
+                into measurable business success.
               </p>
             </div>
 

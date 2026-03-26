@@ -1,28 +1,39 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { GraduationCap, Award, Languages, Briefcase } from "lucide-react"
+import { GraduationCap, Award, Languages, Briefcase, Brain, Cpu, Cloud, Workflow } from "lucide-react"
 
 const experiences = [
   {
-    period: "July 2022 – Present",
+    period: "Jul 2022 – Present",
     title: "Founder & Principal Consultant (CEO)",
     company: "Spark Byte Solutions",
     highlights: [
-      "Founded and led a consulting firm delivering automation-driven business solutions",
+      "Founded and led a consulting firm delivering automation-driven and AI-powered business solutions",
       "Generated six-figure annual cost savings for enterprise clients, including Solairus Aviation",
       "Led full lifecycle delivery of scalable, production-grade solutions across finance, operations, and identity systems",
+      "Pioneered AI integration strategies including LLM implementation, prompt engineering, and intelligent automation",
       "Acted as a strategic partner to stakeholders, translating business needs into high-impact technical solutions",
     ],
   },
   {
-    period: "June 2020 – July 2022",
+    period: "Jun 2020 – Jun 2022",
     title: "Senior Automation & Systems Software Engineer",
     company: "Solairus Aviation",
     highlights: [
       "Led enterprise automation and integration solutions supporting operations, finance, and compliance",
       "Served as primary technical owner across full lifecycle development",
       "Re-engineered processes through API-driven automation improving scalability and governance",
-      "Built data pipelines and document processing systems",
+      "Built data pipelines and document processing systems with applied machine learning capabilities",
+    ],
+  },
+  {
+    period: "Sep 2019 – May 2020",
+    title: "Head Robotics Department",
+    company: "Western Colorado University",
+    highlights: [
+      "Led a team of 5 engineers to design and deliver a robotics system",
+      "Managed project planning, timelines, and milestones",
+      "Oversaw system architecture, integration, and testing",
     ],
   },
   {
@@ -36,16 +47,6 @@ const experiences = [
     ],
   },
   {
-    period: "Oct 2019 – May 2020",
-    title: "Head Robotics Department",
-    company: "Western Colorado University",
-    highlights: [
-      "Led a team of 5 engineers to design and deliver a robotics system",
-      "Managed project planning, timelines, and milestones",
-      "Oversaw system architecture, integration, and testing",
-    ],
-  },
-  {
     period: "Oct 2018 – May 2019",
     title: "Robotics Software Developer",
     company: "Western Colorado University",
@@ -55,7 +56,7 @@ const experiences = [
     ],
   },
   {
-    period: "May 2018 – Oct 2018",
+    period: "May 2018 – Sep 2018",
     title: "Full Stack Developer, IoT & DBA",
     company: "Water Check EC",
     highlights: [
@@ -73,6 +74,13 @@ const experiences = [
       "Built database systems supporting transactions and reporting",
     ],
   },
+]
+
+const aiCapabilities = [
+  { icon: Brain, title: "LLMs & Prompt Engineering", description: "Designing and optimizing prompts for large language models to deliver precise, context-aware outputs" },
+  { icon: Cpu, title: "AI Agents & Integration", description: "Building autonomous AI agents and seamlessly integrating AI capabilities into existing systems" },
+  { icon: Workflow, title: "Intelligent Automation", description: "Combining RPA with AI to create smart, adaptive automation solutions" },
+  { icon: Cloud, title: "Cloud AI Solutions", description: "Deploying scalable AI solutions on cloud platforms with data pipelines and ML operations" },
 ]
 
 const certifications = [
@@ -96,21 +104,48 @@ export default function AboutPage() {
               About Me
             </p>
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6 text-balance">
-              Software Engineer & Business-Focused Consultant
+              Esteban Montesinos
             </h1>
+            <p className="text-xl text-primary/90 font-medium mb-6">
+              Software Engineer & Business-Focused Consultant
+            </p>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              With over six years of experience in end-to-end technology solutions, 
-              I specialize in system architecture, full-stack development, and automation. 
-              My focus is on delivering measurable business impact through strategic 
-              technical solutions that drive efficiency and growth.
+              With over six years of experience delivering end-to-end technology solutions, 
+              I specialize in system architecture, full-stack development, intelligent automation, 
+              and AI integration. My expertise spans LLMs, prompt engineering, AI agents, data pipelines, 
+              applied machine learning, and cloud AI solutions. I am driven by a singular focus: 
+              delivering measurable business impact through strategic technical excellence.
+            </p>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+              From founding Spark Byte Solutions to engineering enterprise systems at Solairus Aviation 
+              and consulting at Deloitte, I have consistently bridged the gap between complex technical 
+              challenges and tangible business outcomes. I approach every engagement with a strategic 
+              mindset, hands-on technical expertise, and an unwavering commitment to driving efficiency, 
+              scalability, and growth for the organizations I serve.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              I&apos;ve had the privilege of working across diverse industries, from aviation 
-              to consulting, always with a commitment to bridging the gap between complex 
-              technical challenges and tangible business outcomes. Whether founding my own 
-              consulting firm or leading engineering teams, I approach every project with 
-              a strategic mindset and hands-on technical expertise.
+              Whether architecting AI-powered automation systems, leading cross-functional engineering teams, 
+              or advising executive stakeholders on digital transformation, I bring a unique combination 
+              of technical depth and business acumen that translates vision into results.
             </p>
+          </div>
+        </section>
+
+        {/* AI Capabilities Section */}
+        <section className="mx-auto max-w-6xl px-6 pb-16">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground mb-8">
+            AI & Intelligent Automation Expertise
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {aiCapabilities.map((capability) => (
+              <div key={capability.title} className="bg-card border border-border rounded-xl p-6 hover:border-primary/50 transition-colors">
+                <div className="p-2 bg-primary/10 rounded-lg w-fit mb-4">
+                  <capability.icon className="text-primary" size={24} />
+                </div>
+                <h3 className="font-semibold text-foreground mb-2">{capability.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{capability.description}</p>
+              </div>
+            ))}
           </div>
         </section>
 

@@ -106,9 +106,10 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Services</h3>
                     <p className="text-muted-foreground text-sm">
-                      Automation Consulting<br />
+                      AI Integration & LLM Solutions<br />
+                      Intelligent Automation<br />
                       Full-Stack Development<br />
-                      System Architecture & Design
+                      System Architecture & Cloud AI
                     </p>
                   </div>
                 </div>
