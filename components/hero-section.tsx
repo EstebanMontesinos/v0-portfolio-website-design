@@ -1,0 +1,73 @@
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+
+export function HeroSection() {
+  return (
+    <section className="min-h-[90vh] flex items-center justify-center pt-20">
+      <div className="mx-auto max-w-6xl px-6 py-20">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <p className="text-primary font-medium tracking-wide uppercase text-sm">
+                Software Engineer & Consultant
+              </p>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground text-balance">
+                Building Technology That Drives Business Results
+              </h1>
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">
+                6+ years crafting end-to-end solutions in automation, full-stack development, 
+                and system architecture. Transforming complex challenges into measurable success.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
+              >
+                View Projects
+                <ArrowRight size={18} />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 border border-border text-foreground px-6 py-3 rounded-lg font-medium hover:bg-secondary transition-colors"
+              >
+                Get in Touch
+              </Link>
+            </div>
+          </div>
+
+          <div className="hidden lg:block">
+            <div className="relative">
+              <div className="absolute inset-0 bg-primary/10 rounded-2xl blur-3xl" />
+              <div className="relative bg-card border border-border rounded-2xl p-8 space-y-6">
+                <div className="space-y-2">
+                  <div className="h-3 w-3/4 bg-muted rounded" />
+                  <div className="h-3 w-1/2 bg-muted rounded" />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-secondary rounded-lg p-4 space-y-2">
+                    <div className="text-3xl font-bold text-primary">6+</div>
+                    <div className="text-sm text-muted-foreground">Years Experience</div>
+                  </div>
+                  <div className="bg-secondary rounded-lg p-4 space-y-2">
+                    <div className="text-3xl font-bold text-primary">$100K+</div>
+                    <div className="text-sm text-muted-foreground">Client Savings</div>
+                  </div>
+                  <div className="bg-secondary rounded-lg p-4 space-y-2">
+                    <div className="text-3xl font-bold text-primary">52%</div>
+                    <div className="text-sm text-muted-foreground">UX Improvement</div>
+                  </div>
+                  <div className="bg-secondary rounded-lg p-4 space-y-2">
+                    <div className="text-3xl font-bold text-primary">$65K</div>
+                    <div className="text-sm text-muted-foreground">Revenue Month 1</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
