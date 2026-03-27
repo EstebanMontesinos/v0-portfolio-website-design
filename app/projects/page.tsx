@@ -1,7 +1,17 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { ExternalLink, ArrowRight } from "lucide-react"
+import { ExternalLink, ArrowRight, Shield, Database, Workflow, TrendingUp, Server, FileSearch } from "lucide-react"
 import Link from "next/link"
+import Image from "next/image"
+
+const projectIcons: Record<string, React.ElementType> = {
+  "Month-End Reporting Transformation": TrendingUp,
+  "Certify Feed Report Pipeline": Database,
+  "Flight Log Verification System": FileSearch,
+  "HR Identity Integration Pipeline": Workflow,
+  "MFA Testing Automation": Shield,
+  default: Server,
+}
 
 const projects = [
   {
@@ -53,6 +63,19 @@ const projects = [
       "Reduced runtime from 6-7 minutes to ~30-45 seconds",
       "Improved compliance and downstream data quality",
       "Created reusable integration architecture for HR systems",
+    ],
+    featured: true,
+  },
+  {
+    title: "MFA Testing Automation",
+    company: "Solairus Aviation",
+    description:
+      "Designed an automated framework to test and monitor MFA compliance organization-wide. Built a randomized selection algorithm ensuring equitable departmental coverage, collected and analyzed results to identify risk patterns, and architected the system to run securely on a dedicated VM over VPN.",
+    technologies: ["Blue Prism", "Security Testing", "Risk Analytics", "VPN Infrastructure", "Randomization Algorithms"],
+    outcomes: [
+      "Established scalable, unbiased MFA testing framework",
+      "Improved organizational security posture and training insights",
+      "Successfully validated through internal testing - ready for deployment",
     ],
     featured: true,
   },
@@ -185,18 +208,36 @@ export default function ProjectsPage() {
       <main className="pt-24 pb-16">
         {/* Header Section */}
         <section className="mx-auto max-w-6xl px-6 py-16">
-          <div className="max-w-3xl">
-            <p className="text-primary font-medium tracking-wide uppercase text-sm mb-4">
-              Portfolio
-            </p>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6 text-balance">
-              Selected Projects
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              A showcase of impactful projects demonstrating expertise in automation, 
-              system architecture, and full-stack development. Each project reflects 
-              a strategic approach to solving complex business challenges.
-            </p>
+          <div className="flex flex-col md:flex-row md:items-center gap-8">
+            <div className="relative shrink-0">
+              <div className="w-32 h-32 md:w-40 md:h-40 rounded-2xl overflow-hidden border-2 border-primary/30">
+                <Image
+                  src="/images/profile.jpg"
+                  alt="Esteban Montesinos"
+                  width={160}
+                  height={160}
+                  className="object-cover w-full h-full"
+                  priority
+                />
+              </div>
+              <div className="absolute -bottom-2 -right-2 bg-primary text-primary-foreground text-xs font-medium px-3 py-1 rounded-full">
+                15+ Projects
+              </div>
+            </div>
+            <div className="flex-1">
+              <p className="text-primary font-medium tracking-wide uppercase text-sm mb-4">
+                Portfolio
+              </p>
+              <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6 text-balance">
+                Selected Projects
+              </h1>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                A showcase of impactful projects demonstrating expertise in automation, 
+                AI integration, system architecture, and full-stack development. Each project 
+                reflects a strategic approach to solving complex business challenges with 
+                measurable outcomes.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -204,20 +245,27 @@ export default function ProjectsPage() {
         <section className="mx-auto max-w-6xl px-6 pb-16">
           <h2 className="text-2xl font-bold text-foreground mb-8">Featured Work</h2>
           <div className="grid gap-8">
-            {featuredProjects.map((project, index) => (
+            {featuredProjects.map((project, index) => {
+              const IconComponent = projectIcons[project.title] || projectIcons.default
+              return (
               <div
                 key={index}
                 className="group bg-card border border-border rounded-2xl p-8 hover:border-primary/50 transition-all"
               >
                 <div className="grid lg:grid-cols-[1fr_300px] gap-8">
                   <div className="space-y-4">
-                    <div>
-                      <p className="text-sm text-primary font-medium mb-2">
-                        {project.company}
-                      </p>
-                      <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
-                        {project.title}
-                      </h3>
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 bg-primary/10 rounded-xl shrink-0">
+                        <IconComponent className="text-primary" size={28} />
+                      </div>
+                      <div>
+                        <p className="text-sm text-primary font-medium mb-2">
+                          {project.company}
+                        </p>
+                        <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
+                          {project.title}
+                        </h3>
+                      </div>
                     </div>
                     <p className="text-muted-foreground leading-relaxed">
                       {project.description}
@@ -251,7 +299,46 @@ export default function ProjectsPage() {
                   </div>
                 </div>
               </div>
-            ))}
+            )})}
+          </div>
+        </section>
+
+        {/* Architecture Diagram Section */}
+        <section className="mx-auto max-w-6xl px-6 pb-16">
+          <div className="bg-card border border-border rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-foreground mb-6">Technical Approach</h2>
+            <div className="grid md:grid-cols-4 gap-6">
+              <div className="text-center p-4">
+                <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
+                  <Database className="text-primary" size={32} />
+                </div>
+                <h3 className="font-semibold text-foreground text-sm mb-2">Data Architecture</h3>
+                <p className="text-xs text-muted-foreground">API-driven data pipelines with robust error handling</p>
+              </div>
+              <div className="text-center p-4">
+                <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
+                  <Workflow className="text-primary" size={32} />
+                </div>
+                <h3 className="font-semibold text-foreground text-sm mb-2">Process Automation</h3>
+                <p className="text-xs text-muted-foreground">Intelligent workflows reducing manual intervention</p>
+              </div>
+              <div className="text-center p-4">
+                <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
+                  <Shield className="text-primary" size={32} />
+                </div>
+                <h3 className="font-semibold text-foreground text-sm mb-2">Security & Compliance</h3>
+                <p className="text-xs text-muted-foreground">Secure infrastructure with audit-ready processes</p>
+              </div>
+              <div className="text-center p-4">
+                <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
+                  <TrendingUp className="text-primary" size={32} />
+                </div>
+                <h3 className="font-semibold text-foreground text-sm mb-2">Measurable Impact</h3>
+                <p className="text-xs text-muted-foreground">Quantifiable ROI and performance improvements</p>
+              </div>
+            </div>
+          </div>
+        </section>
           </div>
         </section>
 
