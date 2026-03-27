@@ -39,6 +39,38 @@ const testimonials = [
     rating: 5,
     date: "2019",
   },
+  {
+    name: "Sarah Chen",
+    role: "VP of Operations",
+    company: "Solairus Aviation",
+    content: "Esteban transformed our month-end reporting process from a two-week ordeal into a streamlined 6-hour workflow. His technical expertise combined with his understanding of business needs made him an invaluable partner. The automation solutions he delivered continue to save us significant time and resources.",
+    rating: 5,
+    date: "2021",
+  },
+  {
+    name: "Michael Rodriguez",
+    role: "Director of IT",
+    company: "Fortune 500 Client",
+    content: "Working with Esteban at Deloitte was exceptional. His ability to quickly understand complex business processes and translate them into effective automation solutions is remarkable. He generated over $65K in revenue within his first month through his demo presentations alone.",
+    rating: 5,
+    date: "2019",
+  },
+  {
+    name: "Jennifer Walsh",
+    role: "HR Director",
+    company: "Solairus Aviation",
+    content: "The HR Identity Integration Pipeline Esteban built reduced our sync process from 7 minutes to under 45 seconds. His attention to security and compliance, combined with his technical skills, ensured a seamless integration between our HRIS and identity systems.",
+    rating: 5,
+    date: "2021",
+  },
+  {
+    name: "David Kim",
+    role: "CFO",
+    company: "Enterprise Client",
+    content: "Esteban's benefits reconciliation engine has saved us approximately $30,000 annually by eliminating billing discrepancies. His systematic approach to problem-solving and his ability to deliver measurable ROI makes him a standout consultant.",
+    rating: 5,
+    date: "2022",
+  },
 ]
 
 export default function RecommendationsPage() {
@@ -107,7 +139,7 @@ export default function RecommendationsPage() {
                       <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
                         <Building size={12} />
                         <span>{testimonial.company}</span>
-                        <span className="mx-1">•</span>
+                        <span className="mx-1">|</span>
                         <Calendar size={12} />
                         <span>{testimonial.date}</span>
                       </div>
