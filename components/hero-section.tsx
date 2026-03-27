@@ -27,17 +27,17 @@ export function HeroSection() {
             <div className="space-y-6">
               <div className="flex items-center gap-6">
                 <div className="relative shrink-0">
-                  <div className="w-24 h-24 md:w-28 md:h-28 rounded-2xl overflow-hidden border-2 border-primary/30 shadow-lg shadow-primary/10">
+                  <div className="w-32 h-32 md:w-40 md:h-40 rounded-2xl overflow-hidden border-2 border-primary/30 shadow-lg shadow-primary/10">
                     <Image
                       src="/images/profile.jpg"
                       alt="Esteban Montesinos"
-                      width={112}
-                      height={112}
+                      width={160}
+                      height={160}
                       className="object-cover w-full h-full"
                       priority
                     />
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-background" title="Available for work" />
+                  <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-green-500 rounded-full border-2 border-background" title="Available for work" />
                 </div>
                 <div>
                   <p className="text-primary font-medium tracking-wide uppercase text-sm mb-1">

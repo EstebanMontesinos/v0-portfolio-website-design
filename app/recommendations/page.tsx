@@ -40,8 +40,8 @@ const testimonials = [
     date: "2019",
   },
   {
-    name: "Sarah Chen",
-    role: "VP of Operations",
+    name: "James Ball",
+    role: "Director of Accounting and Process Automation",
     company: "Solairus Aviation",
     content: "Esteban transformed our month-end reporting process from a two-week ordeal into a streamlined 6-hour workflow. His technical expertise combined with his understanding of business needs made him an invaluable partner. The automation solutions he delivered continue to save us significant time and resources.",
     rating: 5,
@@ -56,7 +56,7 @@ const testimonials = [
     date: "2019",
   },
   {
-    name: "Jennifer Walsh",
+    name: "Valerie Deitrick",
     role: "HR Director",
     company: "Solairus Aviation",
     content: "The HR Identity Integration Pipeline Esteban built reduced our sync process from 7 minutes to under 45 seconds. His attention to security and compliance, combined with his technical skills, ensured a seamless integration between our HRIS and identity systems.",
