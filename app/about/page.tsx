@@ -1,5 +1,6 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { YouTubeEmbed } from "@/components/youtube-embed"
 import { GraduationCap, Award, Languages, Briefcase, Brain, Cpu, Cloud, Workflow } from "lucide-react"
 
 const experiences = [
@@ -129,6 +130,19 @@ export default function AboutPage() {
               of technical depth and business acumen that translates vision into results.
             </p>
           </div>
+        </section>
+
+        {/* Video Section */}
+        <section className="mx-auto max-w-4xl px-6 pb-16">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground mb-3">
+              Featured Introduction
+            </h2>
+            <p className="text-muted-foreground">
+              Learn more about my approach to technology and business solutions
+            </p>
+          </div>
+          <YouTubeEmbed videoId="9HaU8NjH7bI" title="Esteban Montesinos - Introduction" />
         </section>
 
         {/* AI Capabilities Section */}
