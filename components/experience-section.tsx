@@ -27,7 +27,7 @@ const experiences = {
       location: "Irvine, CA",
       description:
         "Led enterprise automation and integration solutions supporting operations, finance, and compliance. Served as primary technical owner across full lifecycle development. Re-engineered processes through API-driven automation improving scalability and governance.",
-      skills: ["Blue Prism", "API Integration", "System Architecture", "Data Pipelines"],
+      skills: ["Automation Frameworks", "API Integration", "System Architecture", "Data Pipelines"],
       highlights: [
         "98% runtime improvement on critical processes",
         "Built HR identity integration pipelines",
@@ -55,7 +55,7 @@ const experiences = {
       location: "Los Angeles, CA",
       description:
         "Generated $65K+ revenue within first month through automation solution sales. Developed demo contributing to nationwide adoption. Supported Fortune 500 client engagements.",
-      skills: ["RPA", "UiPath", "Blue Prism", "Sales", "Consulting"],
+      skills: ["Automation Frameworks", "Process Automation", "Sales", "Consulting"],
       highlights: [
         "$65K+ revenue in first month",
         "Nationwide demo adoption",
@@ -85,7 +85,7 @@ const experiences = {
       location: "Irvine, CA",
       description:
         "Lidere soluciones de automatizacion e integracion empresarial apoyando operaciones, finanzas y cumplimiento. Fui el propietario tecnico principal durante todo el ciclo de desarrollo. Rediseñe procesos a traves de automatizacion basada en APIs mejorando escalabilidad y gobernanza.",
-      skills: ["Blue Prism", "Integracion API", "Arquitectura de Sistemas", "Pipelines de Datos"],
+      skills: ["Frameworks de Automatizacion", "Integracion API", "Arquitectura de Sistemas", "Pipelines de Datos"],
       highlights: [
         "98% de mejora en tiempo de ejecucion de procesos criticos",
         "Construi pipelines de integracion de identidad HR",
@@ -113,7 +113,7 @@ const experiences = {
       location: "Los Angeles, CA",
       description:
         "Genere $65K+ de ingresos en el primer mes a traves de ventas de soluciones de automatizacion. Desarrolle demo que contribuyo a la adopcion nacional. Apoye compromisos con clientes Fortune 500.",
-      skills: ["RPA", "UiPath", "Blue Prism", "Ventas", "Consultoria"],
+      skills: ["Frameworks de Automatizacion", "Automatizacion de Procesos", "Ventas", "Consultoria"],
       highlights: [
         "$65K+ de ingresos en el primer mes",
         "Adopcion nacional del demo",
