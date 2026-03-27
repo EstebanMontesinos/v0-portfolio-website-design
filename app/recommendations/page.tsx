@@ -5,6 +5,7 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { VideoBackground } from "@/components/video-background"
 import { Quote, Star, Send, User, Building, Calendar } from "lucide-react"
+import { useLanguage } from "@/lib/language-context"
 
 const testimonials = [
   {
@@ -74,6 +75,7 @@ const testimonials = [
 ]
 
 export default function RecommendationsPage() {
+  const { t } = useLanguage()
   const [formData, setFormData] = useState({
     name: "",
     role: "",
@@ -110,7 +112,7 @@ export default function RecommendationsPage() {
         setFormData({ name: "", role: "", company: "", content: "", rating: 5 })
       }, 3000)
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong")
+      setError(err instanceof Error ? err.message : t.common.error)
     } finally {
       setIsSubmitting(false)
     }
@@ -125,14 +127,13 @@ export default function RecommendationsPage() {
           <section className="mx-auto max-w-6xl px-6 py-16">
             <div className="max-w-3xl">
               <p className="text-primary font-medium tracking-wide uppercase text-sm mb-4">
-                Testimonials
+                {t.recommendations.pageLabel}
               </p>
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6 text-balance">
-                Client Recommendations
+                {t.recommendations.title}
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Hear from clients and colleagues about their experience working with me
-                on automation, system architecture, and digital transformation projects.
+                {t.recommendations.description}
               </p>
             </div>
           </section>
@@ -178,10 +179,10 @@ export default function RecommendationsPage() {
             <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12">
               <div className="max-w-2xl mx-auto">
                 <h2 className="text-2xl font-bold text-foreground mb-2 text-center">
-                  Share Your Experience
+                  {t.recommendations.shareExperience}
                 </h2>
                 <p className="text-muted-foreground text-center mb-8">
-                  Have we worked together? I would love to hear about your experience.
+                  {t.recommendations.shareExperienceDesc}
                 </p>
 
                 {submitted ? (
@@ -190,10 +191,10 @@ export default function RecommendationsPage() {
                       <Send className="text-green-500" size={32} />
                     </div>
                     <h3 className="text-xl font-semibold text-foreground mb-2">
-                      Thank You!
+                      {t.recommendations.thankYou}
                     </h3>
                     <p className="text-muted-foreground">
-                      Your recommendation has been submitted for review.
+                      {t.recommendations.submittedForReview}
                     </p>
                   </div>
                 ) : (
@@ -201,7 +202,7 @@ export default function RecommendationsPage() {
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-2">
-                          Your Name
+                          {t.recommendations.yourName}
                         </label>
                         <input
                           type="text"
@@ -214,7 +215,7 @@ export default function RecommendationsPage() {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-2">
-                          Your Role
+                          {t.recommendations.yourRole}
                         </label>
                         <input
                           type="text"
@@ -228,7 +229,7 @@ export default function RecommendationsPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">
-                        Company
+                        {t.recommendations.company}
                       </label>
                       <input
                         type="text"
@@ -241,7 +242,7 @@ export default function RecommendationsPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">
-                        Rating
+                        {t.recommendations.rating}
                       </label>
                       <div className="flex items-center gap-2">
                         {[1, 2, 3, 4, 5].map((star) => (
@@ -261,7 +262,7 @@ export default function RecommendationsPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">
-                        Your Recommendation
+                        {t.recommendations.yourRecommendation}
                       </label>
                       <textarea
                         required
@@ -269,7 +270,7 @@ export default function RecommendationsPage() {
                         value={formData.content}
                         onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                         className="w-full px-4 py-3 bg-input border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
-                        placeholder="Share your experience working with Esteban..."
+                        placeholder={t.recommendations.recommendationPlaceholder}
                       />
                     </div>
                     {error && (
@@ -281,7 +282,7 @@ export default function RecommendationsPage() {
                       className="w-full bg-primary text-primary-foreground py-3 px-6 rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Send size={18} />
-                      {isSubmitting ? "Submitting..." : "Submit Recommendation"}
+                      {isSubmitting ? t.recommendations.submitting : t.recommendations.submit}
                     </button>
                   </form>
                 )}

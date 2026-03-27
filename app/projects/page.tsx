@@ -1,9 +1,12 @@
+"use client"
+
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { VideoBackground } from "@/components/video-background"
 import { ExternalLink, ArrowRight, Shield, Database, Workflow, TrendingUp, Server, FileSearch, Plane, Users, Calculator, BarChart3, FileText, Bot, Receipt, Clock, FolderSync, Search, Briefcase, Cpu, Droplets, Mic, FileSpreadsheet, Wind, Eye } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { useLanguage } from "@/lib/language-context"
 
 const projectIcons: Record<string, React.ElementType> = {
   "Month-End Reporting Transformation": TrendingUp,
@@ -265,6 +268,7 @@ const projects = [
 ]
 
 export default function ProjectsPage() {
+  const { t } = useLanguage()
   const featuredProjects = projects.filter((p) => p.featured)
   const otherProjects = projects.filter((p) => !p.featured)
 
@@ -294,16 +298,13 @@ export default function ProjectsPage() {
             </div>
             <div className="flex-1">
               <p className="text-primary font-medium tracking-wide uppercase text-sm mb-4">
-                Portfolio
+                {t.projects.pageLabel}
               </p>
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6 text-balance">
-                Selected Projects
+                {t.projects.title}
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                A showcase of impactful projects demonstrating expertise in automation, 
-                AI integration, system architecture, and full-stack development. Each project 
-                reflects a strategic approach to solving complex business challenges with 
-                measurable outcomes.
+                {t.projects.description}
               </p>
             </div>
           </div>
@@ -311,7 +312,7 @@ export default function ProjectsPage() {
 
         {/* Featured Projects */}
         <section className="mx-auto max-w-6xl px-6 pb-16">
-          <h2 className="text-2xl font-bold text-foreground mb-8">Featured Work</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-8">{t.projects.featuredWork}</h2>
           <div className="grid gap-8">
             {featuredProjects.map((project, index) => {
               const IconComponent = projectIcons[project.title] || projectIcons.default
@@ -351,7 +352,7 @@ export default function ProjectsPage() {
                   </div>
                   <div className="bg-secondary/50 rounded-xl p-6">
                     <h4 className="text-sm font-semibold text-foreground mb-4 uppercase tracking-wide">
-                      Key Outcomes
+                      {t.projects.keyOutcomes}
                     </h4>
                     <ul className="space-y-3">
                       {project.outcomes.map((outcome, i) => (
@@ -374,35 +375,35 @@ export default function ProjectsPage() {
         {/* Architecture Diagram Section */}
         <section className="mx-auto max-w-6xl px-6 pb-16">
           <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-foreground mb-6">Technical Approach</h2>
+            <h2 className="text-xl font-bold text-foreground mb-6">{t.projects.technicalApproach}</h2>
             <div className="grid md:grid-cols-4 gap-6">
               <div className="text-center p-4">
                 <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
                   <Database className="text-primary" size={32} />
                 </div>
-                <h3 className="font-semibold text-foreground text-sm mb-2">Data Architecture</h3>
-                <p className="text-xs text-muted-foreground">API-driven data pipelines with robust error handling</p>
+                <h3 className="font-semibold text-foreground text-sm mb-2">{t.projects.dataArchitecture}</h3>
+                <p className="text-xs text-muted-foreground">{t.projects.dataArchitectureDesc}</p>
               </div>
               <div className="text-center p-4">
                 <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
                   <Workflow className="text-primary" size={32} />
                 </div>
-                <h3 className="font-semibold text-foreground text-sm mb-2">Process Automation</h3>
-                <p className="text-xs text-muted-foreground">Intelligent workflows reducing manual intervention</p>
+                <h3 className="font-semibold text-foreground text-sm mb-2">{t.projects.processAutomation}</h3>
+                <p className="text-xs text-muted-foreground">{t.projects.processAutomationDesc}</p>
               </div>
               <div className="text-center p-4">
                 <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
                   <Shield className="text-primary" size={32} />
                 </div>
-                <h3 className="font-semibold text-foreground text-sm mb-2">Security & Compliance</h3>
-                <p className="text-xs text-muted-foreground">Secure infrastructure with audit-ready processes</p>
+                <h3 className="font-semibold text-foreground text-sm mb-2">{t.projects.securityCompliance}</h3>
+                <p className="text-xs text-muted-foreground">{t.projects.securityComplianceDesc}</p>
               </div>
               <div className="text-center p-4">
                 <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
                   <TrendingUp className="text-primary" size={32} />
                 </div>
-                <h3 className="font-semibold text-foreground text-sm mb-2">Measurable Impact</h3>
-                <p className="text-xs text-muted-foreground">Quantifiable ROI and performance improvements</p>
+                <h3 className="font-semibold text-foreground text-sm mb-2">{t.projects.businessImpact}</h3>
+                <p className="text-xs text-muted-foreground">{t.projects.businessImpactDesc}</p>
               </div>
             </div>
           </div>
@@ -410,7 +411,7 @@ export default function ProjectsPage() {
 
         {/* Other Projects */}
         <section className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="text-2xl font-bold text-foreground mb-8">Additional Projects</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-8">{t.projects.otherProjects}</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {otherProjects.map((project, index) => {
               const IconComponent = projectIcons[project.title] || projectIcons.default
@@ -452,17 +453,16 @@ export default function ProjectsPage() {
         <section className="mx-auto max-w-6xl px-6 py-16">
           <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12 text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Interested in Working Together?
+              {t.projects.viewAllProjects}
             </h2>
             <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-              I&apos;m always open to discussing new projects, creative ideas, or opportunities 
-              to be part of your vision.
+              {t.projects.viewAllDescription}
             </p>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
             >
-              Get in Touch
+              {t.projects.discussProject}
               <ExternalLink size={18} />
             </Link>
           </div>

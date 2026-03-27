@@ -1,11 +1,16 @@
+"use client"
+
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { VideoBackground } from "@/components/video-background"
 import { PRODUCTS } from "@/lib/products"
 import { Check, Zap, Clock, Calendar } from "lucide-react"
 import Link from "next/link"
+import { useLanguage } from "@/lib/language-context"
 
 export default function ServicesPage() {
+  const { t } = useLanguage()
+
   return (
     <div className="relative min-h-screen">
       <VideoBackground videoId="9HaU8NjH7bI" />
@@ -16,15 +21,13 @@ export default function ServicesPage() {
           <section className="mx-auto max-w-6xl px-6 py-16">
             <div className="text-center max-w-3xl mx-auto">
               <p className="text-primary font-medium tracking-wide uppercase text-sm mb-4">
-                Services
+                {t.services.pageLabel}
               </p>
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6 text-balance">
-                Consulting Services
+                {t.services.title}
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Get expert guidance on automation, AI integration, system architecture, 
-                and full-stack development. Book a consultation to discuss your specific needs 
-                and receive actionable recommendations.
+                {t.services.description}
               </p>
             </div>
           </section>
@@ -44,7 +47,7 @@ export default function ServicesPage() {
                   {product.popular && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                       <span className="bg-primary text-primary-foreground text-xs font-medium px-3 py-1 rounded-full">
-                        Most Popular
+                        {t.services.mostPopular}
                       </span>
                     </div>
                   )}
@@ -82,7 +85,7 @@ export default function ServicesPage() {
                         : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                     }`}
                   >
-                    Book Now
+                    {t.services.bookNow}
                   </Link>
                 </div>
               ))}
@@ -93,34 +96,34 @@ export default function ServicesPage() {
           <section className="mx-auto max-w-6xl px-6 py-16">
             <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12">
               <h2 className="text-2xl font-bold text-foreground text-center mb-12">
-                What to Expect
+                {t.services.whatToExpect}
               </h2>
               <div className="grid md:grid-cols-3 gap-8">
                 <div className="text-center">
                   <div className="w-14 h-14 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
                     <Calendar className="text-primary" size={28} />
                   </div>
-                  <h3 className="font-semibold text-foreground mb-2">Easy Scheduling</h3>
+                  <h3 className="font-semibold text-foreground mb-2">{t.services.easyScheduling}</h3>
                   <p className="text-sm text-muted-foreground">
-                    After purchase, you will receive a calendar link to book your session at a convenient time.
+                    {t.services.easySchedulingDesc}
                   </p>
                 </div>
                 <div className="text-center">
                   <div className="w-14 h-14 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
                     <Zap className="text-primary" size={28} />
                   </div>
-                  <h3 className="font-semibold text-foreground mb-2">Actionable Insights</h3>
+                  <h3 className="font-semibold text-foreground mb-2">{t.services.actionableInsights}</h3>
                   <p className="text-sm text-muted-foreground">
-                    Walk away with clear recommendations and a roadmap tailored to your specific needs.
+                    {t.services.actionableInsightsDesc}
                   </p>
                 </div>
                 <div className="text-center">
                   <div className="w-14 h-14 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
                     <Clock className="text-primary" size={28} />
                   </div>
-                  <h3 className="font-semibold text-foreground mb-2">Follow-Up Support</h3>
+                  <h3 className="font-semibold text-foreground mb-2">{t.services.followUpSupport}</h3>
                   <p className="text-sm text-muted-foreground">
-                    Get continued email support after your session to help with implementation questions.
+                    {t.services.followUpSupportDesc}
                   </p>
                 </div>
               </div>
@@ -131,17 +134,16 @@ export default function ServicesPage() {
           <section className="mx-auto max-w-6xl px-6 py-16">
             <div className="bg-primary/10 border border-primary/20 rounded-2xl p-8 md:p-12 text-center">
               <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-                Need a Custom Engagement?
+                {t.services.customEngagement}
               </h2>
               <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-                For larger projects, ongoing retainers, or specialized requirements, 
-                let us discuss a custom engagement tailored to your organization.
+                {t.services.customEngagementDesc}
               </p>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
               >
-                Contact Me
+                {t.services.contactMe}
               </Link>
             </div>
           </section>

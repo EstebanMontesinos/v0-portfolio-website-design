@@ -3,8 +3,23 @@
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
+import { useLanguage } from "@/lib/language-context"
 
 export function HeroSection() {
+  const { language, t } = useLanguage()
+  
+  const stats = language === "es" ? [
+    { value: "6+", label: "Años de Experiencia" },
+    { value: "$100K+", label: "Ahorros Generados" },
+    { value: "98%", label: "Mejora de Procesos" },
+    { value: "15+", label: "Proyectos Empresariales" },
+  ] : [
+    { value: "6+", label: "Years Experience" },
+    { value: "$100K+", label: "Cost Savings Delivered" },
+    { value: "98%", label: "Process Improvement" },
+    { value: "15+", label: "Enterprise Projects" },
+  ]
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* YouTube Video Background */}
@@ -44,25 +59,27 @@ export function HeroSection() {
             {/* Availability indicator */}
             <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6 flex items-center gap-2 bg-background/90 backdrop-blur-sm px-3 py-1.5 rounded-full border border-border shadow-lg">
               <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-              <span className="text-xs font-medium text-foreground">Available</span>
+              <span className="text-xs font-medium text-foreground">
+                {language === "es" ? "Disponible" : "Available"}
+              </span>
             </div>
           </div>
           
           {/* Name and Title */}
           <div className="space-y-3 mb-6">
             <p className="text-primary font-medium tracking-widest uppercase text-sm">
-              Software Engineer & Business Consultant
+              {t.home.heroSubtitle}
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-              Esteban Montesinos
+              {t.home.heroTitle}
             </h1>
           </div>
           
           {/* Description */}
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-8">
-            6+ years crafting end-to-end solutions in AI integration, intelligent automation, 
-            full-stack development, and system architecture. Transforming complex challenges 
-            into measurable business success.
+            {language === "es" 
+              ? "6+ años creando soluciones de principio a fin en integracion de IA, automatizacion inteligente, desarrollo full-stack y arquitectura de sistemas. Transformando desafios complejos en exito empresarial medible."
+              : "6+ years crafting end-to-end solutions in AI integration, intelligent automation, full-stack development, and system architecture. Transforming complex challenges into measurable business success."}
           </p>
 
           {/* CTA Buttons */}
@@ -71,26 +88,21 @@ export function HeroSection() {
               href="/projects"
               className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-full font-medium hover:opacity-90 transition-opacity shadow-lg shadow-primary/25"
             >
-              View Projects
+              {t.home.viewProjects}
               <ArrowRight size={18} />
             </Link>
             <Link
               href="/contact"
               className="inline-flex items-center justify-center gap-2 border border-border bg-background/50 backdrop-blur-sm text-foreground px-8 py-3.5 rounded-full font-medium hover:bg-secondary transition-colors"
             >
-              Get in Touch
+              {t.home.contactMe}
             </Link>
           </div>
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto">
-          {[
-            { value: "6+", label: "Years Experience" },
-            { value: "$100K+", label: "Cost Savings Delivered" },
-            { value: "98%", label: "Process Improvement" },
-            { value: "15+", label: "Enterprise Projects" },
-          ].map((stat, index) => (
+          {stats.map((stat, index) => (
             <div
               key={index}
               className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-5 md:p-6 text-center"
