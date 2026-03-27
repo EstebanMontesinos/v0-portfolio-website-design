@@ -339,8 +339,6 @@ export default function ProjectsPage() {
             </div>
           </div>
         </section>
-          </div>
-        </section>
 
         {/* Other Projects */}
         <section className="mx-auto max-w-6xl px-6 py-16">
