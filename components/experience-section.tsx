@@ -33,7 +33,7 @@ const experiences = [
     ],
   },
   {
-    period: "Sep 2019 — May 2020",
+    period: "Jan 2020 — May 2020",
     title: "Head Robotics Department",
     company: "Western Colorado University",
     location: "Gunnison, CO",
@@ -47,7 +47,7 @@ const experiences = [
     ],
   },
   {
-    period: "Jun 2019 — Aug 2019",
+    period: "Jun 2019 — Dec 2019",
     title: "Business Process Solutions Analyst (RPA)",
     company: "Deloitte",
     location: "Los Angeles, CA",

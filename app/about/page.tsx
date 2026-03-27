@@ -28,23 +28,23 @@ const experiences = [
     ],
   },
   {
-    period: "Sep 2019 – May 2020",
-    title: "Head Robotics Department",
-    company: "Western Colorado University",
-    highlights: [
-      "Led a team of 5 engineers to design and deliver a robotics system",
-      "Managed project planning, timelines, and milestones",
-      "Oversaw system architecture, integration, and testing",
-    ],
-  },
-  {
-    period: "Jun 2019 – Aug 2019",
+    period: "Jun 2019 – Dec 2019",
     title: "Business Process Solutions Analyst (RPA)",
     company: "Deloitte",
     highlights: [
       "Generated $65K+ revenue within first month through automation solution sales",
       "Developed demo contributing to nationwide adoption",
       "Supported Fortune 500 client engagements",
+    ],
+  },
+  {
+    period: "Jan 2020 – May 2020",
+    title: "Head Robotics Department",
+    company: "Western Colorado University",
+    highlights: [
+      "Led a team of 5 engineers to design and deliver a robotics system",
+      "Managed project planning, timelines, and milestones",
+      "Oversaw system architecture, integration, and testing",
     ],
   },
   {
