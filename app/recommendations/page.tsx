@@ -123,7 +123,7 @@ export default function RecommendationsPage() {
 
         {/* Submit Recommendation Form */}
         <section className="mx-auto max-w-6xl px-6 pb-16">
-          <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12"
+          <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12">
             <div className="max-w-2xl mx-auto">
               <h2 className="text-2xl font-bold text-foreground mb-2 text-center">
                 Share Your Experience
