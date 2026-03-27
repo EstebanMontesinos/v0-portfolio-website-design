@@ -1,82 +1,205 @@
-import { ExternalLink } from "lucide-react"
+"use client"
+
+import { Briefcase, Calendar, MapPin, ArrowRight } from "lucide-react"
+import Link from "next/link"
 
 const experiences = [
   {
-    period: "2022 — Present",
-    title: "Founder & Principal Consultant",
+    period: "Jul 2022 — Present",
+    title: "Founder & Principal Consultant (CEO)",
     company: "Spark Byte Solutions",
+    location: "Remote",
     description:
-      "Founded and led a consulting firm delivering automation-driven business solutions. Generated six-figure annual cost savings for enterprise clients.",
-    skills: ["Automation", "Consulting", "Business Solutions"],
+      "Founded and led a consulting firm delivering automation-driven and AI-powered business solutions. Generated six-figure annual cost savings for enterprise clients, including Solairus Aviation. Pioneered AI integration strategies including LLM implementation, prompt engineering, and intelligent automation.",
+    skills: ["AI Integration", "LLMs", "Prompt Engineering", "Automation", "Consulting"],
+    highlights: [
+      "Six-figure annual cost savings for clients",
+      "Full lifecycle delivery of production-grade solutions",
+      "Strategic partner to executive stakeholders",
+    ],
   },
   {
-    period: "2020 — 2022",
+    period: "Jun 2020 — Jun 2022",
     title: "Senior Automation & Systems Software Engineer",
     company: "Solairus Aviation",
+    location: "Irvine, CA",
     description:
-      "Led enterprise automation and integration solutions supporting operations, finance, and compliance. Primary technical owner across full lifecycle development.",
-    skills: ["Enterprise Automation", "API Integration", "System Architecture"],
+      "Led enterprise automation and integration solutions supporting operations, finance, and compliance. Served as primary technical owner across full lifecycle development. Re-engineered processes through API-driven automation improving scalability and governance.",
+    skills: ["Blue Prism", "API Integration", "System Architecture", "Data Pipelines"],
+    highlights: [
+      "98% runtime improvement on critical processes",
+      "Built HR identity integration pipelines",
+      "Migrated 100K+ records with 99.6% success rate",
+    ],
   },
   {
-    period: "2019",
+    period: "Sep 2019 — May 2020",
+    title: "Head Robotics Department",
+    company: "Western Colorado University",
+    location: "Gunnison, CO",
+    description:
+      "Led a team of 5 engineers to design and deliver a complete robotics system. Managed project planning, timelines, and milestones. Oversaw system architecture, integration, and testing.",
+    skills: ["Leadership", "Robotics", "System Design", "Team Management"],
+    highlights: [
+      "Led team of 5 engineers",
+      "Full system architecture ownership",
+      "On-time project delivery",
+    ],
+  },
+  {
+    period: "Jun 2019 — Aug 2019",
     title: "Business Process Solutions Analyst (RPA)",
     company: "Deloitte",
+    location: "Los Angeles, CA",
     description:
-      "Generated $65K+ revenue within first month through automation solution sales. Developed demo contributing to nationwide adoption.",
-    skills: ["RPA", "Business Process", "Sales"],
+      "Generated $65K+ revenue within first month through automation solution sales. Developed demo contributing to nationwide adoption. Supported Fortune 500 client engagements.",
+    skills: ["RPA", "UiPath", "Blue Prism", "Sales", "Consulting"],
+    highlights: [
+      "$65K+ revenue in first month",
+      "Nationwide demo adoption",
+      "Fortune 500 client support",
+    ],
+  },
+  {
+    period: "Oct 2018 — May 2019",
+    title: "Robotics Software Developer",
+    company: "Western Colorado University",
+    location: "Gunnison, CO",
+    description:
+      "Developed and tested software for robotic systems. Collaborated on embedded system integration and optimization.",
+    skills: ["C++", "Embedded Systems", "Robotics", "Software Testing"],
+    highlights: [
+      "Embedded system integration",
+      "Software testing and optimization",
+    ],
+  },
+  {
+    period: "May 2018 — Sep 2018",
+    title: "Full Stack Developer, IoT & DBA",
+    company: "Water Check EC",
+    location: "Ecuador",
+    description:
+      "Built end-to-end IoT systems for real-time data collection. Developed full-stack applications integrating hardware and software. Improved UX by 52% through system optimization.",
+    skills: ["JavaScript", "IoT", "Full-Stack", "Database Design"],
+    highlights: [
+      "52% UX improvement",
+      "Real-time data collection",
+      "Hardware/software integration",
+    ],
+  },
+  {
+    period: "Oct 2017 — Feb 2018",
+    title: "Full Stack Developer & DBA",
+    company: "Beldolceamore EC",
+    location: "Ecuador",
+    description:
+      "Increased conversion rates by 6% through UX improvements. Built database systems supporting transactions and reporting.",
+    skills: ["Full-Stack", "Database Administration", "UX Design", "E-commerce"],
+    highlights: [
+      "6% conversion rate increase",
+      "Scalable transaction systems",
+    ],
   },
 ]
 
 export function ExperienceSection() {
   return (
-    <section className="py-24">
+    <section className="py-24 bg-card/30">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="text-center space-y-4 mb-16">
-          <p className="text-primary font-medium tracking-wide uppercase text-sm">
-            Career Journey
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-            Professional Experience
-          </h2>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+          <div className="space-y-4">
+            <p className="text-primary font-medium tracking-wide uppercase text-sm">
+              Career Journey
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+              Professional Experience
+            </h2>
+            <p className="text-muted-foreground max-w-xl">
+              Over six years of progressive experience spanning automation, AI integration, 
+              full-stack development, and technical leadership across multiple industries.
+            </p>
+          </div>
+          <Link 
+            href="/about" 
+            className="inline-flex items-center gap-2 text-primary hover:underline underline-offset-4 font-medium shrink-0"
+          >
+            View Full Resume
+            <ArrowRight size={16} />
+          </Link>
         </div>
 
-        <div className="space-y-8">
-          {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className="group grid md:grid-cols-[200px_1fr] gap-6 p-6 rounded-xl hover:bg-card/50 transition-colors"
-            >
-              <div className="text-sm text-muted-foreground font-medium">
-                {exp.period}
-              </div>
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
-                      {exp.title}
-                    </h3>
-                    <p className="text-muted-foreground flex items-center gap-1">
-                      {exp.company}
-                      <ExternalLink size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </p>
+        <div className="relative">
+          {/* Timeline line */}
+          <div className="absolute left-0 md:left-[100px] top-0 bottom-0 w-px bg-border hidden md:block" />
+
+          <div className="space-y-6">
+            {experiences.map((exp, index) => (
+              <div
+                key={index}
+                className="group relative grid md:grid-cols-[100px_1fr] gap-6"
+              >
+                {/* Timeline dot */}
+                <div className="hidden md:flex items-start justify-end pt-2">
+                  <div className="relative">
+                    <div className="w-3 h-3 bg-primary rounded-full translate-x-[6.5px]" />
                   </div>
                 </div>
-                <p className="text-muted-foreground leading-relaxed">
-                  {exp.description}
-                </p>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {exp.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="text-xs px-3 py-1 bg-primary/10 text-primary rounded-full"
-                    >
-                      {skill}
+
+                {/* Card */}
+                <div className="bg-card border border-border rounded-xl p-6 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5">
+                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-4">
+                    <div className="space-y-1">
+                      <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+                        {exp.title}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-3 text-sm">
+                        <span className="flex items-center gap-1 text-primary font-medium">
+                          <Briefcase size={14} />
+                          {exp.company}
+                        </span>
+                        <span className="flex items-center gap-1 text-muted-foreground">
+                          <MapPin size={14} />
+                          {exp.location}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="flex items-center gap-1 text-sm text-muted-foreground bg-secondary px-3 py-1 rounded-full shrink-0">
+                      <Calendar size={14} />
+                      {exp.period}
                     </span>
-                  ))}
+                  </div>
+
+                  <p className="text-muted-foreground leading-relaxed mb-4">
+                    {exp.description}
+                  </p>
+
+                  {/* Highlights */}
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {exp.highlights.map((highlight) => (
+                      <span
+                        key={highlight}
+                        className="text-xs px-2 py-1 bg-primary/5 text-foreground rounded border border-border"
+                      >
+                        {highlight}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Skills */}
+                  <div className="flex flex-wrap gap-2">
+                    {exp.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="text-xs px-3 py-1 bg-primary/10 text-primary rounded-full font-medium"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
