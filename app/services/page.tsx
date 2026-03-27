@@ -3,13 +3,13 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { VideoBackground } from "@/components/video-background"
-import { PRODUCTS } from "@/lib/products"
+import { PRODUCTS, getLocalizedProduct } from "@/lib/products"
 import { Check, Zap, Clock, Calendar } from "lucide-react"
 import Link from "next/link"
 import { useLanguage } from "@/lib/language-context"
 
 export default function ServicesPage() {
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
 
   return (
     <div className="relative min-h-screen">
@@ -35,60 +35,63 @@ export default function ServicesPage() {
           {/* Services Grid */}
           <section className="mx-auto max-w-6xl px-6 pb-16">
             <div className="grid md:grid-cols-3 gap-8">
-              {PRODUCTS.map((product) => (
-                <div
-                  key={product.id}
-                  className={`relative bg-card/90 backdrop-blur-sm border rounded-2xl p-8 flex flex-col ${
-                    product.popular 
-                      ? "border-primary shadow-lg shadow-primary/10" 
-                      : "border-border"
-                  }`}
-                >
-                  {product.popular && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <span className="bg-primary text-primary-foreground text-xs font-medium px-3 py-1 rounded-full">
-                        {t.services.mostPopular}
-                      </span>
-                    </div>
-                  )}
-                  
-                  <div className="mb-6">
-                    <h3 className="text-xl font-bold text-foreground mb-2">
-                      {product.name}
-                    </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
-                      {product.description}
-                    </p>
-                  </div>
-
-                  <div className="mb-6">
-                    <span className="text-4xl font-bold text-foreground">
-                      ${(product.priceInCents / 100).toFixed(0)}
-                    </span>
-                    <span className="text-muted-foreground ml-1">USD</span>
-                  </div>
-
-                  <ul className="space-y-3 mb-8 flex-1">
-                    {product.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-3">
-                        <Check className="text-primary shrink-0 mt-0.5" size={18} />
-                        <span className="text-sm text-muted-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link
-                    href={`/services/checkout?product=${product.id}`}
-                    className={`w-full py-3 px-6 rounded-lg font-medium text-center transition-all ${
-                      product.popular
-                        ? "bg-primary text-primary-foreground hover:opacity-90"
-                        : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+              {PRODUCTS.map((product) => {
+                const localizedProduct = getLocalizedProduct(product, language)
+                return (
+                  <div
+                    key={product.id}
+                    className={`relative bg-card/90 backdrop-blur-sm border rounded-2xl p-8 flex flex-col ${
+                      product.popular 
+                        ? "border-primary shadow-lg shadow-primary/10" 
+                        : "border-border"
                     }`}
                   >
-                    {t.services.bookNow}
-                  </Link>
-                </div>
-              ))}
+                    {product.popular && (
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                        <span className="bg-primary text-primary-foreground text-xs font-medium px-3 py-1 rounded-full">
+                          {t.services.mostPopular}
+                        </span>
+                      </div>
+                    )}
+                    
+                    <div className="mb-6">
+                      <h3 className="text-xl font-bold text-foreground mb-2">
+                        {localizedProduct.name}
+                      </h3>
+                      <p className="text-muted-foreground text-sm leading-relaxed">
+                        {localizedProduct.description}
+                      </p>
+                    </div>
+
+                    <div className="mb-6">
+                      <span className="text-4xl font-bold text-foreground">
+                        ${(localizedProduct.priceInCents / 100).toFixed(0)}
+                      </span>
+                      <span className="text-muted-foreground ml-1">USD</span>
+                    </div>
+
+                    <ul className="space-y-3 mb-8 flex-1">
+                      {localizedProduct.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-3">
+                          <Check className="text-primary shrink-0 mt-0.5" size={18} />
+                          <span className="text-sm text-muted-foreground">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Link
+                      href={`/services/checkout?product=${product.id}`}
+                      className={`w-full py-3 px-6 rounded-lg font-medium text-center transition-all ${
+                        product.popular
+                          ? "bg-primary text-primary-foreground hover:opacity-90"
+                          : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                      }`}
+                    >
+                      {t.services.bookNow}
+                    </Link>
+                  </div>
+                )
+              })}
             </div>
           </section>
 

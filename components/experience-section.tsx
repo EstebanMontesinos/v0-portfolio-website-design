@@ -2,128 +2,167 @@
 
 import { Briefcase, Calendar, MapPin, ArrowRight } from "lucide-react"
 import Link from "next/link"
+import { useLanguage } from "@/lib/language-context"
 
-const experiences = [
-  {
-    period: "Jul 2022 — Present",
-    title: "Founder & Principal Consultant (CEO)",
-    company: "Spark Byte Solutions",
-    location: "Remote",
-    description:
-      "Founded and led a consulting firm delivering automation-driven and AI-powered business solutions. Generated six-figure annual cost savings for enterprise clients, including Solairus Aviation. Pioneered AI integration strategies including LLM implementation, prompt engineering, and intelligent automation.",
-    skills: ["AI Integration", "LLMs", "Prompt Engineering", "Automation", "Consulting"],
-    highlights: [
-      "Six-figure annual cost savings for clients",
-      "Full lifecycle delivery of production-grade solutions",
-      "Strategic partner to executive stakeholders",
-    ],
+const experiences = {
+  en: [
+    {
+      period: "Jul 2022 — Present",
+      title: "Founder & Principal Consultant (CEO)",
+      company: "Spark Byte Solutions",
+      location: "Remote",
+      description:
+        "Founded and led a consulting firm delivering automation-driven and AI-powered business solutions. Generated six-figure annual cost savings for enterprise clients, including Solairus Aviation. Pioneered AI integration strategies including LLM implementation, prompt engineering, and intelligent automation.",
+      skills: ["AI Integration", "LLMs", "Prompt Engineering", "Automation", "Consulting"],
+      highlights: [
+        "Six-figure annual cost savings for clients",
+        "Full lifecycle delivery of production-grade solutions",
+        "Strategic partner to executive stakeholders",
+      ],
+    },
+    {
+      period: "Jun 2020 — Jun 2022",
+      title: "Senior Automation & Systems Software Engineer",
+      company: "Solairus Aviation",
+      location: "Irvine, CA",
+      description:
+        "Led enterprise automation and integration solutions supporting operations, finance, and compliance. Served as primary technical owner across full lifecycle development. Re-engineered processes through API-driven automation improving scalability and governance.",
+      skills: ["Blue Prism", "API Integration", "System Architecture", "Data Pipelines"],
+      highlights: [
+        "98% runtime improvement on critical processes",
+        "Built HR identity integration pipelines",
+        "Migrated 100K+ records with 99.6% success rate",
+      ],
+    },
+    {
+      period: "Jan 2020 — May 2020",
+      title: "Head Robotics Department",
+      company: "Western Colorado University",
+      location: "Gunnison, CO",
+      description:
+        "Led a team of 5 engineers to design and deliver a complete robotics system. Managed project planning, timelines, and milestones. Oversaw system architecture, integration, and testing.",
+      skills: ["Leadership", "Robotics", "System Design", "Team Management"],
+      highlights: [
+        "Led team of 5 engineers",
+        "Full system architecture ownership",
+        "On-time project delivery",
+      ],
+    },
+    {
+      period: "Jun 2019 — Dec 2019",
+      title: "Business Process Solutions Analyst (RPA)",
+      company: "Deloitte",
+      location: "Los Angeles, CA",
+      description:
+        "Generated $65K+ revenue within first month through automation solution sales. Developed demo contributing to nationwide adoption. Supported Fortune 500 client engagements.",
+      skills: ["RPA", "UiPath", "Blue Prism", "Sales", "Consulting"],
+      highlights: [
+        "$65K+ revenue in first month",
+        "Nationwide demo adoption",
+        "Fortune 500 client support",
+      ],
+    },
+  ],
+  es: [
+    {
+      period: "Jul 2022 — Presente",
+      title: "Fundador y Consultor Principal (CEO)",
+      company: "Spark Byte Solutions",
+      location: "Remoto",
+      description:
+        "Funde y lidere una firma de consultoria que entrega soluciones empresariales impulsadas por automatizacion e IA. Genere ahorros anuales de seis cifras para clientes empresariales, incluyendo Solairus Aviation. Pionero en estrategias de integracion de IA incluyendo implementacion de LLMs, ingenieria de prompts y automatizacion inteligente.",
+      skills: ["Integracion IA", "LLMs", "Ingenieria de Prompts", "Automatizacion", "Consultoria"],
+      highlights: [
+        "Ahorros anuales de seis cifras para clientes",
+        "Entrega de ciclo completo de soluciones de produccion",
+        "Socio estrategico de ejecutivos",
+      ],
+    },
+    {
+      period: "Jun 2020 — Jun 2022",
+      title: "Ingeniero Senior de Automatizacion y Sistemas",
+      company: "Solairus Aviation",
+      location: "Irvine, CA",
+      description:
+        "Lidere soluciones de automatizacion e integracion empresarial apoyando operaciones, finanzas y cumplimiento. Fui el propietario tecnico principal durante todo el ciclo de desarrollo. Rediseñe procesos a traves de automatizacion basada en APIs mejorando escalabilidad y gobernanza.",
+      skills: ["Blue Prism", "Integracion API", "Arquitectura de Sistemas", "Pipelines de Datos"],
+      highlights: [
+        "98% de mejora en tiempo de ejecucion de procesos criticos",
+        "Construi pipelines de integracion de identidad HR",
+        "Migre 100K+ registros con 99.6% de exito",
+      ],
+    },
+    {
+      period: "Ene 2020 — May 2020",
+      title: "Jefe del Departamento de Robotica",
+      company: "Western Colorado University",
+      location: "Gunnison, CO",
+      description:
+        "Lidere un equipo de 5 ingenieros para diseñar y entregar un sistema robotico completo. Gestione planificacion de proyectos, cronogramas e hitos. Supervise arquitectura del sistema, integracion y pruebas.",
+      skills: ["Liderazgo", "Robotica", "Diseño de Sistemas", "Gestion de Equipos"],
+      highlights: [
+        "Lidere equipo de 5 ingenieros",
+        "Propiedad completa de arquitectura del sistema",
+        "Entrega del proyecto a tiempo",
+      ],
+    },
+    {
+      period: "Jun 2019 — Dic 2019",
+      title: "Analista de Soluciones de Procesos de Negocio (RPA)",
+      company: "Deloitte",
+      location: "Los Angeles, CA",
+      description:
+        "Genere $65K+ de ingresos en el primer mes a traves de ventas de soluciones de automatizacion. Desarrolle demo que contribuyo a la adopcion nacional. Apoye compromisos con clientes Fortune 500.",
+      skills: ["RPA", "UiPath", "Blue Prism", "Ventas", "Consultoria"],
+      highlights: [
+        "$65K+ de ingresos en el primer mes",
+        "Adopcion nacional del demo",
+        "Soporte a clientes Fortune 500",
+      ],
+    },
+  ],
+}
+
+const sectionText = {
+  en: {
+    careerJourney: "Career Journey",
+    professionalExperience: "Professional Experience",
+    description: "Over six years of progressive experience spanning automation, AI integration, full-stack development, and technical leadership across multiple industries.",
+    viewFullResume: "View Full Resume",
   },
-  {
-    period: "Jun 2020 — Jun 2022",
-    title: "Senior Automation & Systems Software Engineer",
-    company: "Solairus Aviation",
-    location: "Irvine, CA",
-    description:
-      "Led enterprise automation and integration solutions supporting operations, finance, and compliance. Served as primary technical owner across full lifecycle development. Re-engineered processes through API-driven automation improving scalability and governance.",
-    skills: ["Blue Prism", "API Integration", "System Architecture", "Data Pipelines"],
-    highlights: [
-      "98% runtime improvement on critical processes",
-      "Built HR identity integration pipelines",
-      "Migrated 100K+ records with 99.6% success rate",
-    ],
+  es: {
+    careerJourney: "Trayectoria Profesional",
+    professionalExperience: "Experiencia Profesional",
+    description: "Mas de seis años de experiencia progresiva abarcando automatizacion, integracion de IA, desarrollo full-stack y liderazgo tecnico en multiples industrias.",
+    viewFullResume: "Ver Curriculum Completo",
   },
-  {
-    period: "Jan 2020 — May 2020",
-    title: "Head Robotics Department",
-    company: "Western Colorado University",
-    location: "Gunnison, CO",
-    description:
-      "Led a team of 5 engineers to design and deliver a complete robotics system. Managed project planning, timelines, and milestones. Oversaw system architecture, integration, and testing.",
-    skills: ["Leadership", "Robotics", "System Design", "Team Management"],
-    highlights: [
-      "Led team of 5 engineers",
-      "Full system architecture ownership",
-      "On-time project delivery",
-    ],
-  },
-  {
-    period: "Jun 2019 — Dec 2019",
-    title: "Business Process Solutions Analyst (RPA)",
-    company: "Deloitte",
-    location: "Los Angeles, CA",
-    description:
-      "Generated $65K+ revenue within first month through automation solution sales. Developed demo contributing to nationwide adoption. Supported Fortune 500 client engagements.",
-    skills: ["RPA", "UiPath", "Blue Prism", "Sales", "Consulting"],
-    highlights: [
-      "$65K+ revenue in first month",
-      "Nationwide demo adoption",
-      "Fortune 500 client support",
-    ],
-  },
-  {
-    period: "Oct 2018 — May 2019",
-    title: "Robotics Software Developer",
-    company: "Western Colorado University",
-    location: "Gunnison, CO",
-    description:
-      "Developed and tested software for robotic systems. Collaborated on embedded system integration and optimization.",
-    skills: ["C++", "Embedded Systems", "Robotics", "Software Testing"],
-    highlights: [
-      "Embedded system integration",
-      "Software testing and optimization",
-    ],
-  },
-  {
-    period: "May 2018 — Sep 2018",
-    title: "Full Stack Developer, IoT & DBA",
-    company: "Water Check EC",
-    location: "Ecuador",
-    description:
-      "Built end-to-end IoT systems for real-time data collection. Developed full-stack applications integrating hardware and software. Improved UX by 52% through system optimization.",
-    skills: ["JavaScript", "IoT", "Full-Stack", "Database Design"],
-    highlights: [
-      "52% UX improvement",
-      "Real-time data collection",
-      "Hardware/software integration",
-    ],
-  },
-  {
-    period: "Oct 2017 — Feb 2018",
-    title: "Full Stack Developer & DBA",
-    company: "Beldolceamore EC",
-    location: "Ecuador",
-    description:
-      "Increased conversion rates by 6% through UX improvements. Built database systems supporting transactions and reporting.",
-    skills: ["Full-Stack", "Database Administration", "UX Design", "E-commerce"],
-    highlights: [
-      "6% conversion rate increase",
-      "Scalable transaction systems",
-    ],
-  },
-]
+}
 
 export function ExperienceSection() {
+  const { language } = useLanguage()
+  const text = sectionText[language]
+  const experienceList = experiences[language]
+
   return (
     <section className="py-24 bg-card/30">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
           <div className="space-y-4">
             <p className="text-primary font-medium tracking-wide uppercase text-sm">
-              Career Journey
+              {text.careerJourney}
             </p>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-              Professional Experience
+              {text.professionalExperience}
             </h2>
             <p className="text-muted-foreground max-w-xl">
-              Over six years of progressive experience spanning automation, AI integration, 
-              full-stack development, and technical leadership across multiple industries.
+              {text.description}
             </p>
           </div>
           <Link 
             href="/about" 
             className="inline-flex items-center gap-2 text-primary hover:underline underline-offset-4 font-medium shrink-0"
           >
-            View Full Resume
+            {text.viewFullResume}
             <ArrowRight size={16} />
           </Link>
         </div>
@@ -133,7 +172,7 @@ export function ExperienceSection() {
           <div className="absolute left-0 md:left-[100px] top-0 bottom-0 w-px bg-border hidden md:block" />
 
           <div className="space-y-6">
-            {experiences.map((exp, index) => (
+            {experienceList.map((exp, index) => (
               <div
                 key={index}
                 className="group relative grid md:grid-cols-[100px_1fr] gap-6"
