@@ -1,5 +1,6 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { VideoBackground } from "@/components/video-background"
 import { ExternalLink, ArrowRight, Shield, Database, Workflow, TrendingUp, Server, FileSearch } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
@@ -203,9 +204,11 @@ export default function ProjectsPage() {
   const otherProjects = projects.filter((p) => !p.featured)
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
-      <main className="pt-24 pb-16">
+    <div className="relative min-h-screen">
+      <VideoBackground videoId="9HaU8NjH7bI" />
+      <div className="relative z-10">
+        <Navigation />
+        <main className="pt-24 pb-16">
         {/* Header Section */}
         <section className="mx-auto max-w-6xl px-6 py-16">
           <div className="flex flex-col md:flex-row md:items-center gap-8">
@@ -250,7 +253,7 @@ export default function ProjectsPage() {
               return (
               <div
                 key={index}
-                className="group bg-card border border-border rounded-2xl p-8 hover:border-primary/50 transition-all"
+                className="group bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 hover:border-primary/50 transition-all"
               >
                 <div className="grid lg:grid-cols-[1fr_300px] gap-8">
                   <div className="space-y-4">
@@ -305,7 +308,7 @@ export default function ProjectsPage() {
 
         {/* Architecture Diagram Section */}
         <section className="mx-auto max-w-6xl px-6 pb-16">
-          <div className="bg-card border border-border rounded-2xl p-8">
+          <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8">
             <h2 className="text-xl font-bold text-foreground mb-6">Technical Approach</h2>
             <div className="grid md:grid-cols-4 gap-6">
               <div className="text-center p-4">
@@ -347,7 +350,7 @@ export default function ProjectsPage() {
             {otherProjects.map((project, index) => (
               <div
                 key={index}
-                className="group bg-card border border-border rounded-xl p-6 hover:border-primary/50 transition-all"
+                className="group bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 hover:border-primary/50 transition-all"
               >
                 <p className="text-xs text-primary font-medium mb-2">{project.company}</p>
                 <h3 className="text-lg font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
@@ -373,7 +376,7 @@ export default function ProjectsPage() {
 
         {/* CTA Section */}
         <section className="mx-auto max-w-6xl px-6 py-16">
-          <div className="bg-card border border-border rounded-2xl p-8 md:p-12 text-center">
+          <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12 text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
               Interested in Working Together?
             </h2>
@@ -390,8 +393,9 @@ export default function ProjectsPage() {
             </Link>
           </div>
         </section>
-      </main>
-      <Footer />
+        </main>
+        <Footer />
+      </div>
     </div>
   )
 }

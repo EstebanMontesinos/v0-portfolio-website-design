@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { VideoBackground } from "@/components/video-background"
 import { Quote, Star, Send, User, Building, Calendar } from "lucide-react"
 
 const testimonials = [
@@ -61,9 +62,11 @@ export default function RecommendationsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
-      <main className="pt-24 pb-16">
+    <div className="relative min-h-screen">
+      <VideoBackground videoId="9HaU8NjH7bI" />
+      <div className="relative z-10">
+        <Navigation />
+        <main className="pt-24 pb-16">
         {/* Header Section */}
         <section className="mx-auto max-w-6xl px-6 py-16">
           <div className="max-w-3xl">
@@ -86,7 +89,7 @@ export default function RecommendationsPage() {
             {testimonials.map((testimonial, index) => (
               <div
                 key={index}
-                className="bg-card border border-border rounded-2xl p-8 hover:border-primary/50 transition-colors relative"
+                className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 hover:border-primary/50 transition-colors relative"
               >
                 <Quote className="absolute top-6 right-6 text-primary/20" size={48} />
                 <div className="flex items-center gap-1 mb-4">
@@ -120,7 +123,7 @@ export default function RecommendationsPage() {
 
         {/* Submit Recommendation Form */}
         <section className="mx-auto max-w-6xl px-6 pb-16">
-          <div className="bg-card border border-border rounded-2xl p-8 md:p-12">
+          <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12"
             <div className="max-w-2xl mx-auto">
               <h2 className="text-2xl font-bold text-foreground mb-2 text-center">
                 Share Your Experience
@@ -234,7 +237,8 @@ export default function RecommendationsPage() {
           </div>
         </section>
       </main>
-      <Footer />
+        <Footer />
+      </div>
     </div>
   )
 }
