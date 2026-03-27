@@ -16,7 +16,12 @@ import {
   FileText, 
   Image as ImageIcon,
   RefreshCw,
-  Eye
+  Eye,
+  Mail,
+  MailOpen,
+  Reply,
+  Archive,
+  Inbox
 } from "lucide-react"
 
 interface Recommendation {
@@ -38,11 +43,26 @@ interface FileItem {
   filename: string
 }
 
+interface Message {
+  id: string
+  name: string
+  email: string
+  subject: string | null
+  message: string
+  status: "unread" | "read" | "replied" | "archived"
+  created_at: string
+}
+
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [password, setPassword] = useState("")
   const [authError, setAuthError] = useState("")
-  const [activeTab, setActiveTab] = useState<"recommendations" | "files">("recommendations")
+  const [activeTab, setActiveTab] = useState<"messages" | "recommendations" | "files">("messages")
+  
+  // Messages state
+  const [messages, setMessages] = useState<Message[]>([])
+  const [loadingMessages, setLoadingMessages] = useState(false)
+  const [messageFilter, setMessageFilter] = useState<"all" | "unread" | "read" | "replied" | "archived">("all")
   
   // Recommendations state
   const [recommendations, setRecommendations] = useState<Recommendation[]>([])
@@ -58,6 +78,23 @@ export default function AdminPage() {
     "Authorization": `Bearer ${password}`,
     "Content-Type": "application/json",
   }), [password])
+
+  const fetchMessages = useCallback(async () => {
+    setLoadingMessages(true)
+    try {
+      const response = await fetch("/api/admin/messages", {
+        headers: getAuthHeaders(),
+      })
+      if (response.ok) {
+        const data = await response.json()
+        setMessages(data.messages || [])
+      }
+    } catch (error) {
+      console.error("Error fetching messages:", error)
+    } finally {
+      setLoadingMessages(false)
+    }
+  }, [getAuthHeaders])
 
   const fetchRecommendations = useCallback(async () => {
     setLoadingRecs(true)
@@ -95,10 +132,11 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (isAuthenticated) {
+      fetchMessages()
       fetchRecommendations()
       fetchFiles()
     }
-  }, [isAuthenticated, fetchRecommendations, fetchFiles])
+  }, [isAuthenticated, fetchMessages, fetchRecommendations, fetchFiles])
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -124,8 +162,44 @@ export default function AdminPage() {
   const handleLogout = () => {
     setIsAuthenticated(false)
     setPassword("")
+    setMessages([])
     setRecommendations([])
     setFiles([])
+  }
+
+  const updateMessageStatus = async (id: string, status: "unread" | "read" | "replied" | "archived") => {
+    try {
+      const response = await fetch("/api/admin/messages", {
+        method: "PATCH",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ id, status }),
+      })
+      
+      if (response.ok) {
+        setMessages(prev => 
+          prev.map(msg => msg.id === id ? { ...msg, status } : msg)
+        )
+      }
+    } catch (error) {
+      console.error("Error updating message:", error)
+    }
+  }
+
+  const deleteMessage = async (id: string) => {
+    if (!confirm("Are you sure you want to delete this message?")) return
+    
+    try {
+      const response = await fetch(`/api/admin/messages?id=${id}`, {
+        method: "DELETE",
+        headers: getAuthHeaders(),
+      })
+      
+      if (response.ok) {
+        setMessages(prev => prev.filter(msg => msg.id !== id))
+      }
+    } catch (error) {
+      console.error("Error deleting message:", error)
+    }
   }
 
   const updateRecommendationStatus = async (id: string, status: "approved" | "rejected") => {
@@ -216,6 +290,18 @@ export default function AdminPage() {
     return (bytes / (1024 * 1024)).toFixed(1) + " MB"
   }
 
+  const filteredMessages = messages.filter(msg =>
+    messageFilter === "all" ? true : msg.status === messageFilter
+  )
+
+  const messageCounts = {
+    all: messages.length,
+    unread: messages.filter(m => m.status === "unread").length,
+    read: messages.filter(m => m.status === "read").length,
+    replied: messages.filter(m => m.status === "replied").length,
+    archived: messages.filter(m => m.status === "archived").length,
+  }
+
   const filteredRecommendations = recommendations.filter(rec => 
     filterStatus === "all" ? true : rec.status === filterStatus
   )
@@ -295,7 +381,23 @@ export default function AdminPage() {
             </div>
 
             {/* Tabs */}
-            <div className="flex gap-2 mb-8">
+            <div className="flex flex-wrap gap-2 mb-8">
+              <button
+                onClick={() => setActiveTab("messages")}
+                className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
+                  activeTab === "messages"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-card/90 backdrop-blur-sm text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Inbox size={18} />
+                Messages ({messages.length})
+                {messageCounts.unread > 0 && (
+                  <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">
+                    {messageCounts.unread}
+                  </span>
+                )}
+              </button>
               <button
                 onClick={() => setActiveTab("recommendations")}
                 className={`px-6 py-3 rounded-lg font-medium transition-colors ${
@@ -318,6 +420,137 @@ export default function AdminPage() {
               </button>
             </div>
           </section>
+
+          {/* Messages Tab */}
+          {activeTab === "messages" && (
+            <section className="mx-auto max-w-6xl px-6">
+              {/* Filter Bar */}
+              <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-4 mb-6 flex flex-wrap items-center gap-4">
+                <span className="text-sm text-muted-foreground">Filter:</span>
+                {(["all", "unread", "read", "replied", "archived"] as const).map((status) => (
+                  <button
+                    key={status}
+                    onClick={() => setMessageFilter(status)}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      messageFilter === status
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-secondary-foreground hover:opacity-80"
+                    }`}
+                  >
+                    {status.charAt(0).toUpperCase() + status.slice(1)} ({messageCounts[status]})
+                  </button>
+                ))}
+                <button
+                  onClick={fetchMessages}
+                  disabled={loadingMessages}
+                  className="ml-auto flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground rounded-lg hover:opacity-80 transition-opacity disabled:opacity-50"
+                >
+                  <RefreshCw size={16} className={loadingMessages ? "animate-spin" : ""} />
+                  Refresh
+                </button>
+              </div>
+
+              {/* Messages List */}
+              {loadingMessages ? (
+                <div className="text-center py-12 text-muted-foreground">Loading messages...</div>
+              ) : filteredMessages.length === 0 ? (
+                <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-12 text-center">
+                  <Inbox className="mx-auto mb-4 text-muted-foreground" size={48} />
+                  <p className="text-muted-foreground">No {messageFilter === "all" ? "" : messageFilter} messages found</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {filteredMessages.map((msg) => (
+                    <div
+                      key={msg.id}
+                      className={`bg-card/90 backdrop-blur-sm border rounded-xl p-6 ${
+                        msg.status === "unread" ? "border-primary/50" : "border-border"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                        <div className="flex items-start gap-3">
+                          <div className={`p-2 rounded-lg ${msg.status === "unread" ? "bg-primary/20" : "bg-secondary"}`}>
+                            {msg.status === "unread" ? (
+                              <Mail className="text-primary" size={20} />
+                            ) : msg.status === "replied" ? (
+                              <Reply className="text-green-400" size={20} />
+                            ) : msg.status === "archived" ? (
+                              <Archive className="text-muted-foreground" size={20} />
+                            ) : (
+                              <MailOpen className="text-muted-foreground" size={20} />
+                            )}
+                          </div>
+                          <div>
+                            <h3 className="font-semibold text-foreground">{msg.name}</h3>
+                            <a href={`mailto:${msg.email}`} className="text-sm text-primary hover:underline">
+                              {msg.email}
+                            </a>
+                          </div>
+                        </div>
+                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                          msg.status === "unread" 
+                            ? "bg-primary/20 text-primary"
+                            : msg.status === "replied"
+                            ? "bg-green-500/20 text-green-400"
+                            : msg.status === "archived"
+                            ? "bg-muted text-muted-foreground"
+                            : "bg-secondary text-secondary-foreground"
+                        }`}>
+                          {msg.status}
+                        </span>
+                      </div>
+                      
+                      {msg.subject && (
+                        <p className="font-medium text-foreground mb-2">{msg.subject}</p>
+                      )}
+                      <p className="text-muted-foreground text-sm mb-4 whitespace-pre-wrap">{msg.message}</p>
+                      
+                      <div className="flex flex-wrap items-center gap-2">
+                        {msg.status === "unread" && (
+                          <button
+                            onClick={() => updateMessageStatus(msg.id, "read")}
+                            className="flex items-center gap-1 px-3 py-2 bg-secondary text-secondary-foreground rounded-lg text-sm hover:opacity-80 transition-opacity"
+                          >
+                            <MailOpen size={16} />
+                            Mark Read
+                          </button>
+                        )}
+                        {msg.status !== "replied" && (
+                          <a
+                            href={`mailto:${msg.email}?subject=Re: ${msg.subject || "Your message"}`}
+                            onClick={() => updateMessageStatus(msg.id, "replied")}
+                            className="flex items-center gap-1 px-3 py-2 bg-green-500/20 text-green-400 rounded-lg text-sm hover:bg-green-500/30 transition-colors"
+                          >
+                            <Reply size={16} />
+                            Reply
+                          </a>
+                        )}
+                        {msg.status !== "archived" && (
+                          <button
+                            onClick={() => updateMessageStatus(msg.id, "archived")}
+                            className="flex items-center gap-1 px-3 py-2 bg-secondary text-secondary-foreground rounded-lg text-sm hover:opacity-80 transition-opacity"
+                          >
+                            <Archive size={16} />
+                            Archive
+                          </button>
+                        )}
+                        <button
+                          onClick={() => deleteMessage(msg.id)}
+                          className="flex items-center gap-1 px-3 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm hover:bg-red-500/30 transition-colors"
+                        >
+                          <Trash2 size={16} />
+                          Delete
+                        </button>
+                        <span className="ml-auto text-xs text-muted-foreground">
+                          {new Date(msg.created_at).toLocaleString()}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
 
           {/* Recommendations Tab */}
           {activeTab === "recommendations" && (
