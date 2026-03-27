@@ -229,11 +229,7 @@ export default function RecommendationsPage() {
                           >
                             <Star
                               size={24}
-                              className={`${
-                                star <= formData.rating
-                                  ? "text-primary fill-primary"
-                                  : "text-muted-foreground"
-                              }`}
+                              className={star <= formData.rating ? "text-primary fill-primary" : "text-muted-foreground"}
                             />
                           </button>
                         ))}
