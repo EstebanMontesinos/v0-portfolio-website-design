@@ -82,14 +82,38 @@ export default function RecommendationsPage() {
     rating: 5,
   })
   const [submitted, setSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
-    setTimeout(() => {
-      setSubmitted(false)
-      setFormData({ name: "", role: "", company: "", content: "", rating: 5 })
-    }, 3000)
+    setIsSubmitting(true)
+    setError(null)
+
+    try {
+      const response = await fetch("/api/recommendations", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
+
+      if (!response.ok) {
+        const data = await response.json()
+        throw new Error(data.error || "Failed to submit recommendation")
+      }
+
+      setSubmitted(true)
+      setTimeout(() => {
+        setSubmitted(false)
+        setFormData({ name: "", role: "", company: "", content: "", rating: 5 })
+      }, 3000)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -248,12 +272,16 @@ export default function RecommendationsPage() {
                         placeholder="Share your experience working with Esteban..."
                       />
                     </div>
+                    {error && (
+                      <p className="text-red-500 text-sm text-center">{error}</p>
+                    )}
                     <button
                       type="submit"
-                      className="w-full bg-primary text-primary-foreground py-3 px-6 rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+                      disabled={isSubmitting}
+                      className="w-full bg-primary text-primary-foreground py-3 px-6 rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Send size={18} />
-                      Submit Recommendation
+                      {isSubmitting ? "Submitting..." : "Submit Recommendation"}
                     </button>
                   </form>
                 )}
