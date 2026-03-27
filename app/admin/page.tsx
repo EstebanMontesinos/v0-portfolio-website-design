@@ -21,7 +21,10 @@ import {
   MailOpen,
   Reply,
   Archive,
-  Inbox
+  Inbox,
+  Calendar,
+  User,
+  Video
 } from "lucide-react"
 
 interface Recommendation {
@@ -53,11 +56,28 @@ interface Message {
   created_at: string
 }
 
+interface Meeting {
+  id: string
+  name: string
+  email: string
+  meeting_date: string
+  meeting_time: string
+  duration: number
+  topic: string | null
+  status: "pending" | "confirmed" | "cancelled" | "completed"
+  created_at: string
+}
+
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [password, setPassword] = useState("")
   const [authError, setAuthError] = useState("")
-  const [activeTab, setActiveTab] = useState<"messages" | "recommendations" | "files">("messages")
+  const [activeTab, setActiveTab] = useState<"messages" | "meetings" | "recommendations" | "files">("messages")
+  
+  // Meetings state
+  const [meetings, setMeetings] = useState<Meeting[]>([])
+  const [loadingMeetings, setLoadingMeetings] = useState(false)
+  const [meetingFilter, setMeetingFilter] = useState<"all" | "pending" | "confirmed" | "cancelled" | "completed">("all")
   
   // Messages state
   const [messages, setMessages] = useState<Message[]>([])
@@ -78,6 +98,23 @@ export default function AdminPage() {
     "Authorization": `Bearer ${password}`,
     "Content-Type": "application/json",
   }), [password])
+
+  const fetchMeetings = useCallback(async () => {
+    setLoadingMeetings(true)
+    try {
+      const response = await fetch("/api/admin/meetings", {
+        headers: getAuthHeaders(),
+      })
+      if (response.ok) {
+        const data = await response.json()
+        setMeetings(data.meetings || [])
+      }
+    } catch (error) {
+      console.error("Error fetching meetings:", error)
+    } finally {
+      setLoadingMeetings(false)
+    }
+  }, [getAuthHeaders])
 
   const fetchMessages = useCallback(async () => {
     setLoadingMessages(true)
@@ -132,11 +169,12 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (isAuthenticated) {
+      fetchMeetings()
       fetchMessages()
       fetchRecommendations()
       fetchFiles()
     }
-  }, [isAuthenticated, fetchMessages, fetchRecommendations, fetchFiles])
+  }, [isAuthenticated, fetchMeetings, fetchMessages, fetchRecommendations, fetchFiles])
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -162,9 +200,45 @@ export default function AdminPage() {
   const handleLogout = () => {
     setIsAuthenticated(false)
     setPassword("")
+    setMeetings([])
     setMessages([])
     setRecommendations([])
     setFiles([])
+  }
+
+  const updateMeetingStatus = async (id: string, status: "pending" | "confirmed" | "cancelled" | "completed") => {
+    try {
+      const response = await fetch("/api/admin/meetings", {
+        method: "PATCH",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ id, status }),
+      })
+      
+      if (response.ok) {
+        setMeetings(prev => 
+          prev.map(mtg => mtg.id === id ? { ...mtg, status } : mtg)
+        )
+      }
+    } catch (error) {
+      console.error("Error updating meeting:", error)
+    }
+  }
+
+  const deleteMeeting = async (id: string) => {
+    if (!confirm("Are you sure you want to delete this meeting?")) return
+    
+    try {
+      const response = await fetch(`/api/admin/meetings?id=${id}`, {
+        method: "DELETE",
+        headers: getAuthHeaders(),
+      })
+      
+      if (response.ok) {
+        setMeetings(prev => prev.filter(mtg => mtg.id !== id))
+      }
+    } catch (error) {
+      console.error("Error deleting meeting:", error)
+    }
   }
 
   const updateMessageStatus = async (id: string, status: "unread" | "read" | "replied" | "archived") => {
@@ -290,6 +364,18 @@ export default function AdminPage() {
     return (bytes / (1024 * 1024)).toFixed(1) + " MB"
   }
 
+  const filteredMeetings = meetings.filter(mtg =>
+    meetingFilter === "all" ? true : mtg.status === meetingFilter
+  )
+
+  const meetingCounts = {
+    all: meetings.length,
+    pending: meetings.filter(m => m.status === "pending").length,
+    confirmed: meetings.filter(m => m.status === "confirmed").length,
+    cancelled: meetings.filter(m => m.status === "cancelled").length,
+    completed: meetings.filter(m => m.status === "completed").length,
+  }
+
   const filteredMessages = messages.filter(msg =>
     messageFilter === "all" ? true : msg.status === messageFilter
   )
@@ -399,6 +485,22 @@ export default function AdminPage() {
                 )}
               </button>
               <button
+                onClick={() => setActiveTab("meetings")}
+                className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
+                  activeTab === "meetings"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-card/90 backdrop-blur-sm text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Calendar size={18} />
+                Meetings ({meetings.length})
+                {meetingCounts.pending > 0 && (
+                  <span className="bg-yellow-500 text-white text-xs px-2 py-0.5 rounded-full">
+                    {meetingCounts.pending}
+                  </span>
+                )}
+              </button>
+              <button
                 onClick={() => setActiveTab("recommendations")}
                 className={`px-6 py-3 rounded-lg font-medium transition-colors ${
                   activeTab === "recommendations"
@@ -420,6 +522,161 @@ export default function AdminPage() {
               </button>
             </div>
           </section>
+
+          {/* Meetings Tab */}
+          {activeTab === "meetings" && (
+            <section className="mx-auto max-w-6xl px-6">
+              {/* Filter Bar */}
+              <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-4 mb-6 flex flex-wrap items-center gap-4">
+                <span className="text-sm text-muted-foreground">Filter:</span>
+                {(["all", "pending", "confirmed", "cancelled", "completed"] as const).map((status) => (
+                  <button
+                    key={status}
+                    onClick={() => setMeetingFilter(status)}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      meetingFilter === status
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-secondary-foreground hover:opacity-80"
+                    }`}
+                  >
+                    {status.charAt(0).toUpperCase() + status.slice(1)} ({meetingCounts[status]})
+                  </button>
+                ))}
+                <button
+                  onClick={fetchMeetings}
+                  disabled={loadingMeetings}
+                  className="ml-auto flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground rounded-lg hover:opacity-80 transition-opacity disabled:opacity-50"
+                >
+                  <RefreshCw size={16} className={loadingMeetings ? "animate-spin" : ""} />
+                  Refresh
+                </button>
+              </div>
+
+              {/* Meetings List */}
+              {loadingMeetings ? (
+                <div className="text-center py-12 text-muted-foreground">Loading meetings...</div>
+              ) : filteredMeetings.length === 0 ? (
+                <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-12 text-center">
+                  <Calendar className="mx-auto mb-4 text-muted-foreground" size={48} />
+                  <p className="text-muted-foreground">No {meetingFilter === "all" ? "" : meetingFilter} meetings found</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {filteredMeetings.map((mtg) => (
+                    <div
+                      key={mtg.id}
+                      className={`bg-card/90 backdrop-blur-sm border rounded-xl p-6 ${
+                        mtg.status === "pending" ? "border-yellow-500/50" : 
+                        mtg.status === "confirmed" ? "border-green-500/50" : "border-border"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                        <div className="flex items-start gap-3">
+                          <div className={`p-2 rounded-lg ${
+                            mtg.status === "pending" ? "bg-yellow-500/20" : 
+                            mtg.status === "confirmed" ? "bg-green-500/20" : "bg-secondary"
+                          }`}>
+                            <Video className={
+                              mtg.status === "pending" ? "text-yellow-400" : 
+                              mtg.status === "confirmed" ? "text-green-400" : "text-muted-foreground"
+                            } size={20} />
+                          </div>
+                          <div>
+                            <h3 className="font-semibold text-foreground flex items-center gap-2">
+                              <User size={16} />
+                              {mtg.name}
+                            </h3>
+                            <a href={`mailto:${mtg.email}`} className="text-sm text-primary hover:underline">
+                              {mtg.email}
+                            </a>
+                          </div>
+                        </div>
+                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                          mtg.status === "pending" 
+                            ? "bg-yellow-500/20 text-yellow-400"
+                            : mtg.status === "confirmed"
+                            ? "bg-green-500/20 text-green-400"
+                            : mtg.status === "cancelled"
+                            ? "bg-red-500/20 text-red-400"
+                            : "bg-secondary text-secondary-foreground"
+                        }`}>
+                          {mtg.status}
+                        </span>
+                      </div>
+                      
+                      <div className="grid md:grid-cols-3 gap-4 mb-4">
+                        <div className="flex items-center gap-2 text-sm">
+                          <Calendar size={16} className="text-muted-foreground" />
+                          <span className="text-foreground">{new Date(mtg.meeting_date).toLocaleDateString()}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                          <Clock size={16} className="text-muted-foreground" />
+                          <span className="text-foreground">{mtg.meeting_time}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                          <span className="text-muted-foreground">Duration:</span>
+                          <span className="text-foreground">{mtg.duration} min</span>
+                        </div>
+                      </div>
+
+                      {mtg.topic && (
+                        <p className="text-muted-foreground text-sm mb-4">
+                          <span className="font-medium text-foreground">Topic:</span> {mtg.topic}
+                        </p>
+                      )}
+                      
+                      <div className="flex flex-wrap items-center gap-2">
+                        {mtg.status === "pending" && (
+                          <>
+                            <button
+                              onClick={() => updateMeetingStatus(mtg.id, "confirmed")}
+                              className="flex items-center gap-1 px-3 py-2 bg-green-500/20 text-green-400 rounded-lg text-sm hover:bg-green-500/30 transition-colors"
+                            >
+                              <CheckCircle size={16} />
+                              Confirm
+                            </button>
+                            <button
+                              onClick={() => updateMeetingStatus(mtg.id, "cancelled")}
+                              className="flex items-center gap-1 px-3 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm hover:bg-red-500/30 transition-colors"
+                            >
+                              <XCircle size={16} />
+                              Cancel
+                            </button>
+                          </>
+                        )}
+                        {mtg.status === "confirmed" && (
+                          <button
+                            onClick={() => updateMeetingStatus(mtg.id, "completed")}
+                            className="flex items-center gap-1 px-3 py-2 bg-primary/20 text-primary rounded-lg text-sm hover:bg-primary/30 transition-colors"
+                          >
+                            <CheckCircle size={16} />
+                            Mark Completed
+                          </button>
+                        )}
+                        <a
+                          href={`mailto:${mtg.email}?subject=Meeting on ${new Date(mtg.meeting_date).toLocaleDateString()}`}
+                          className="flex items-center gap-1 px-3 py-2 bg-secondary text-secondary-foreground rounded-lg text-sm hover:opacity-80 transition-opacity"
+                        >
+                          <Mail size={16} />
+                          Email
+                        </a>
+                        <button
+                          onClick={() => deleteMeeting(mtg.id)}
+                          className="flex items-center gap-1 px-3 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm hover:bg-red-500/30 transition-colors"
+                        >
+                          <Trash2 size={16} />
+                          Delete
+                        </button>
+                        <span className="ml-auto text-xs text-muted-foreground">
+                          Requested: {new Date(mtg.created_at).toLocaleString()}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
 
           {/* Messages Tab */}
           {activeTab === "messages" && (
