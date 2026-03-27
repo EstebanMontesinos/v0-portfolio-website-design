@@ -1,0 +1,515 @@
+"use client"
+
+import { useState, useEffect, useCallback } from "react"
+import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
+import { VideoBackground } from "@/components/video-background"
+import { 
+  Lock, 
+  LogOut, 
+  CheckCircle, 
+  XCircle, 
+  Trash2, 
+  Clock, 
+  Star, 
+  Upload, 
+  FileText, 
+  Image as ImageIcon,
+  RefreshCw,
+  Eye
+} from "lucide-react"
+
+interface Recommendation {
+  id: string
+  name: string
+  role: string
+  company: string
+  content: string
+  rating: number
+  status: "pending" | "approved" | "rejected"
+  created_at: string
+}
+
+interface FileItem {
+  pathname: string
+  url: string
+  size: number
+  uploadedAt: string
+  filename: string
+}
+
+export default function AdminPage() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [password, setPassword] = useState("")
+  const [authError, setAuthError] = useState("")
+  const [activeTab, setActiveTab] = useState<"recommendations" | "files">("recommendations")
+  
+  // Recommendations state
+  const [recommendations, setRecommendations] = useState<Recommendation[]>([])
+  const [loadingRecs, setLoadingRecs] = useState(false)
+  const [filterStatus, setFilterStatus] = useState<"all" | "pending" | "approved" | "rejected">("all")
+  
+  // Files state
+  const [files, setFiles] = useState<FileItem[]>([])
+  const [loadingFiles, setLoadingFiles] = useState(false)
+  const [uploading, setUploading] = useState(false)
+
+  const getAuthHeaders = useCallback(() => ({
+    "Authorization": `Bearer ${password}`,
+    "Content-Type": "application/json",
+  }), [password])
+
+  const fetchRecommendations = useCallback(async () => {
+    setLoadingRecs(true)
+    try {
+      const response = await fetch("/api/admin/recommendations", {
+        headers: getAuthHeaders(),
+      })
+      if (response.ok) {
+        const data = await response.json()
+        setRecommendations(data.recommendations || [])
+      }
+    } catch (error) {
+      console.error("Error fetching recommendations:", error)
+    } finally {
+      setLoadingRecs(false)
+    }
+  }, [getAuthHeaders])
+
+  const fetchFiles = useCallback(async () => {
+    setLoadingFiles(true)
+    try {
+      const response = await fetch("/api/admin/files", {
+        headers: getAuthHeaders(),
+      })
+      if (response.ok) {
+        const data = await response.json()
+        setFiles(data.files || [])
+      }
+    } catch (error) {
+      console.error("Error fetching files:", error)
+    } finally {
+      setLoadingFiles(false)
+    }
+  }, [getAuthHeaders])
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchRecommendations()
+      fetchFiles()
+    }
+  }, [isAuthenticated, fetchRecommendations, fetchFiles])
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setAuthError("")
+    
+    try {
+      const response = await fetch("/api/admin/recommendations", {
+        headers: {
+          "Authorization": `Bearer ${password}`,
+        },
+      })
+      
+      if (response.ok) {
+        setIsAuthenticated(true)
+      } else {
+        setAuthError("Invalid password")
+      }
+    } catch {
+      setAuthError("Authentication failed")
+    }
+  }
+
+  const handleLogout = () => {
+    setIsAuthenticated(false)
+    setPassword("")
+    setRecommendations([])
+    setFiles([])
+  }
+
+  const updateRecommendationStatus = async (id: string, status: "approved" | "rejected") => {
+    try {
+      const response = await fetch("/api/admin/recommendations", {
+        method: "PATCH",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ id, status }),
+      })
+      
+      if (response.ok) {
+        setRecommendations(prev => 
+          prev.map(rec => rec.id === id ? { ...rec, status } : rec)
+        )
+      }
+    } catch (error) {
+      console.error("Error updating recommendation:", error)
+    }
+  }
+
+  const deleteRecommendation = async (id: string) => {
+    if (!confirm("Are you sure you want to delete this recommendation?")) return
+    
+    try {
+      const response = await fetch("/api/admin/recommendations", {
+        method: "DELETE",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ id }),
+      })
+      
+      if (response.ok) {
+        setRecommendations(prev => prev.filter(rec => rec.id !== id))
+      }
+    } catch (error) {
+      console.error("Error deleting recommendation:", error)
+    }
+  }
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    
+    setUploading(true)
+    try {
+      const formData = new FormData()
+      formData.append("file", file)
+      
+      const response = await fetch("/api/admin/files", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${password}`,
+        },
+        body: formData,
+      })
+      
+      if (response.ok) {
+        fetchFiles()
+      }
+    } catch (error) {
+      console.error("Error uploading file:", error)
+    } finally {
+      setUploading(false)
+      e.target.value = ""
+    }
+  }
+
+  const deleteFile = async (url: string) => {
+    if (!confirm("Are you sure you want to delete this file?")) return
+    
+    try {
+      const response = await fetch("/api/admin/files", {
+        method: "DELETE",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ url }),
+      })
+      
+      if (response.ok) {
+        setFiles(prev => prev.filter(f => f.url !== url))
+      }
+    } catch (error) {
+      console.error("Error deleting file:", error)
+    }
+  }
+
+  const formatFileSize = (bytes: number) => {
+    if (bytes < 1024) return bytes + " B"
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB"
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB"
+  }
+
+  const filteredRecommendations = recommendations.filter(rec => 
+    filterStatus === "all" ? true : rec.status === filterStatus
+  )
+
+  const statusCounts = {
+    all: recommendations.length,
+    pending: recommendations.filter(r => r.status === "pending").length,
+    approved: recommendations.filter(r => r.status === "approved").length,
+    rejected: recommendations.filter(r => r.status === "rejected").length,
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <div className="relative min-h-screen">
+        <VideoBackground videoId="9HaU8NjH7bI" />
+        <div className="relative z-10">
+          <Navigation />
+          <main className="pt-24 pb-16 min-h-screen flex items-center justify-center">
+            <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 max-w-md w-full mx-6">
+              <div className="text-center mb-8">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Lock className="text-primary" size={32} />
+                </div>
+                <h1 className="text-2xl font-bold text-foreground mb-2">Admin Access</h1>
+                <p className="text-muted-foreground text-sm">Enter your password to continue</p>
+              </div>
+              
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div>
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter admin password"
+                    className="w-full px-4 py-3 bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                    required
+                  />
+                </div>
+                {authError && (
+                  <p className="text-red-500 text-sm text-center">{authError}</p>
+                )}
+                <button
+                  type="submit"
+                  className="w-full bg-primary text-primary-foreground py-3 px-6 rounded-lg font-medium hover:opacity-90 transition-opacity"
+                >
+                  Login
+                </button>
+              </form>
+            </div>
+          </main>
+          <Footer />
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="relative min-h-screen">
+      <VideoBackground videoId="9HaU8NjH7bI" />
+      <div className="relative z-10">
+        <Navigation />
+        <main className="pt-24 pb-16">
+          {/* Header */}
+          <section className="mx-auto max-w-6xl px-6 py-8">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h1 className="text-3xl font-bold text-foreground mb-2">Admin Dashboard</h1>
+                <p className="text-muted-foreground">Manage recommendations and files</p>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground rounded-lg hover:opacity-80 transition-opacity"
+              >
+                <LogOut size={18} />
+                Logout
+              </button>
+            </div>
+
+            {/* Tabs */}
+            <div className="flex gap-2 mb-8">
+              <button
+                onClick={() => setActiveTab("recommendations")}
+                className={`px-6 py-3 rounded-lg font-medium transition-colors ${
+                  activeTab === "recommendations"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-card/90 backdrop-blur-sm text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Recommendations ({recommendations.length})
+              </button>
+              <button
+                onClick={() => setActiveTab("files")}
+                className={`px-6 py-3 rounded-lg font-medium transition-colors ${
+                  activeTab === "files"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-card/90 backdrop-blur-sm text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Files ({files.length})
+              </button>
+            </div>
+          </section>
+
+          {/* Recommendations Tab */}
+          {activeTab === "recommendations" && (
+            <section className="mx-auto max-w-6xl px-6">
+              {/* Filter Bar */}
+              <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-4 mb-6 flex flex-wrap items-center gap-4">
+                <span className="text-sm text-muted-foreground">Filter:</span>
+                {(["all", "pending", "approved", "rejected"] as const).map((status) => (
+                  <button
+                    key={status}
+                    onClick={() => setFilterStatus(status)}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      filterStatus === status
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-secondary-foreground hover:opacity-80"
+                    }`}
+                  >
+                    {status.charAt(0).toUpperCase() + status.slice(1)} ({statusCounts[status]})
+                  </button>
+                ))}
+                <button
+                  onClick={fetchRecommendations}
+                  disabled={loadingRecs}
+                  className="ml-auto flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground rounded-lg hover:opacity-80 transition-opacity disabled:opacity-50"
+                >
+                  <RefreshCw size={16} className={loadingRecs ? "animate-spin" : ""} />
+                  Refresh
+                </button>
+              </div>
+
+              {/* Recommendations List */}
+              {loadingRecs ? (
+                <div className="text-center py-12 text-muted-foreground">Loading recommendations...</div>
+              ) : filteredRecommendations.length === 0 ? (
+                <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-12 text-center">
+                  <Clock className="mx-auto mb-4 text-muted-foreground" size={48} />
+                  <p className="text-muted-foreground">No {filterStatus === "all" ? "" : filterStatus} recommendations found</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {filteredRecommendations.map((rec) => (
+                    <div
+                      key={rec.id}
+                      className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6"
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                        <div>
+                          <h3 className="font-semibold text-foreground">{rec.name}</h3>
+                          <p className="text-sm text-muted-foreground">{rec.role} at {rec.company}</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                            rec.status === "approved" 
+                              ? "bg-green-500/20 text-green-400"
+                              : rec.status === "rejected"
+                              ? "bg-red-500/20 text-red-400"
+                              : "bg-yellow-500/20 text-yellow-400"
+                          }`}>
+                            {rec.status}
+                          </span>
+                          <div className="flex items-center gap-1">
+                            {[...Array(5)].map((_, i) => (
+                              <Star
+                                key={i}
+                                size={14}
+                                className={i < rec.rating ? "text-yellow-400 fill-yellow-400" : "text-muted-foreground"}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <p className="text-muted-foreground text-sm mb-4 line-clamp-3">{rec.content}</p>
+                      
+                      <div className="flex flex-wrap items-center gap-2">
+                        {rec.status !== "approved" && (
+                          <button
+                            onClick={() => updateRecommendationStatus(rec.id, "approved")}
+                            className="flex items-center gap-1 px-3 py-2 bg-green-500/20 text-green-400 rounded-lg text-sm hover:bg-green-500/30 transition-colors"
+                          >
+                            <CheckCircle size={16} />
+                            Approve
+                          </button>
+                        )}
+                        {rec.status !== "rejected" && (
+                          <button
+                            onClick={() => updateRecommendationStatus(rec.id, "rejected")}
+                            className="flex items-center gap-1 px-3 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm hover:bg-red-500/30 transition-colors"
+                          >
+                            <XCircle size={16} />
+                            Reject
+                          </button>
+                        )}
+                        <button
+                          onClick={() => deleteRecommendation(rec.id)}
+                          className="flex items-center gap-1 px-3 py-2 bg-secondary text-secondary-foreground rounded-lg text-sm hover:opacity-80 transition-opacity"
+                        >
+                          <Trash2 size={16} />
+                          Delete
+                        </button>
+                        <span className="ml-auto text-xs text-muted-foreground">
+                          {new Date(rec.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Files Tab */}
+          {activeTab === "files" && (
+            <section className="mx-auto max-w-6xl px-6">
+              {/* Upload Bar */}
+              <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-4 mb-6 flex flex-wrap items-center gap-4">
+                <label className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg cursor-pointer hover:opacity-90 transition-opacity">
+                  <Upload size={18} />
+                  {uploading ? "Uploading..." : "Upload File"}
+                  <input
+                    type="file"
+                    onChange={handleFileUpload}
+                    disabled={uploading}
+                    className="hidden"
+                  />
+                </label>
+                <button
+                  onClick={fetchFiles}
+                  disabled={loadingFiles}
+                  className="flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground rounded-lg hover:opacity-80 transition-opacity disabled:opacity-50"
+                >
+                  <RefreshCw size={16} className={loadingFiles ? "animate-spin" : ""} />
+                  Refresh
+                </button>
+              </div>
+
+              {/* Files List */}
+              {loadingFiles ? (
+                <div className="text-center py-12 text-muted-foreground">Loading files...</div>
+              ) : files.length === 0 ? (
+                <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-12 text-center">
+                  <FileText className="mx-auto mb-4 text-muted-foreground" size={48} />
+                  <p className="text-muted-foreground">No files uploaded yet</p>
+                </div>
+              ) : (
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {files.map((file) => (
+                    <div
+                      key={file.pathname}
+                      className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-4"
+                    >
+                      <div className="flex items-start gap-3 mb-3">
+                        <div className="p-2 bg-primary/10 rounded-lg">
+                          {file.filename.match(/\.(jpg|jpeg|png|gif|webp)$/i) ? (
+                            <ImageIcon className="text-primary" size={20} />
+                          ) : (
+                            <FileText className="text-primary" size={20} />
+                          )}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-medium text-foreground text-sm truncate">{file.filename}</p>
+                          <p className="text-xs text-muted-foreground">{formatFileSize(file.size)}</p>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={`/api/file?pathname=${encodeURIComponent(file.pathname)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1 px-3 py-2 bg-secondary text-secondary-foreground rounded-lg text-sm hover:opacity-80 transition-opacity"
+                        >
+                          <Eye size={14} />
+                          View
+                        </a>
+                        <button
+                          onClick={() => deleteFile(file.url)}
+                          className="flex items-center gap-1 px-3 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm hover:bg-red-500/30 transition-colors"
+                        >
+                          <Trash2 size={14} />
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+        </main>
+        <Footer />
+      </div>
+    </div>
+  )
+}
