@@ -7,22 +7,22 @@ const contactMethods = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+1 (555) 123-4567",
-    href: "tel:+15551234567",
+    value: "+1 (562) 615-2291",
+    href: "tel:+15626152291",
     description: "Available Monday to Friday, 9am - 6pm MST",
   },
   {
     icon: Mail,
     label: "Email",
-    value: "contact@example.com",
-    href: "mailto:contact@example.com",
+    value: "esteban.montesinos.services@gmail.com",
+    href: "mailto:esteban.montesinos.services@gmail.com",
     description: "I typically respond within 24 hours",
   },
   {
     icon: Linkedin,
     label: "LinkedIn",
-    value: "linkedin.com/in/profile",
-    href: "https://linkedin.com/in/profile",
+    value: "linkedin.com/in/edavidmontesinos",
+    href: "https://www.linkedin.com/in/edavidmontesinos",
     description: "Connect with me professionally",
   },
 ]

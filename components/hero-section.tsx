@@ -1,11 +1,27 @@
+"use client"
+
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 
 export function HeroSection() {
   return (
-    <section className="min-h-[90vh] flex items-center justify-center pt-20">
-      <div className="mx-auto max-w-6xl px-6 py-20">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* YouTube Video Background */}
+      <div className="absolute inset-0 w-full h-full">
+        <div className="absolute inset-0 bg-background/80 z-10" />
+        <iframe
+          src="https://www.youtube.com/embed/9HaU8NjH7bI?autoplay=1&mute=1&loop=1&playlist=9HaU8NjH7bI&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&disablekb=1"
+          title="Background Video"
+          allow="autoplay; encrypted-media"
+          allowFullScreen
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[180%] h-[180%] min-w-[100vw] min-h-[100vh] pointer-events-none"
+          style={{ border: 'none' }}
+        />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-20 mx-auto max-w-6xl px-6 py-20 pt-32">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
             <div className="space-y-6">
@@ -39,51 +55,41 @@ export function HeroSection() {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
+                className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
               >
                 View Projects
                 <ArrowRight size={18} />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 border border-border text-foreground px-6 py-3 rounded-lg font-medium hover:bg-secondary transition-colors"
+                className="inline-flex items-center justify-center gap-2 border border-border text-foreground px-6 py-3 rounded-lg font-medium hover:bg-secondary transition-colors"
               >
                 Get in Touch
               </Link>
             </div>
           </div>
 
-          <div className="hidden lg:block">
-            <div className="relative">
-              <div className="absolute inset-0 bg-primary/10 rounded-2xl blur-3xl" />
-              <div className="relative bg-card border border-border rounded-2xl p-8 space-y-6">
-                <div className="space-y-2">
-                  <div className="h-3 w-3/4 bg-muted rounded" />
-                  <div className="h-3 w-1/2 bg-muted rounded" />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-secondary rounded-lg p-4 space-y-2">
-                    <div className="text-3xl font-bold text-primary">6+</div>
-                    <div className="text-sm text-muted-foreground">Years Experience</div>
-                  </div>
-                  <div className="bg-secondary rounded-lg p-4 space-y-2">
-                    <div className="text-3xl font-bold text-primary">$100K+</div>
-                    <div className="text-sm text-muted-foreground">Client Savings</div>
-                  </div>
-                  <div className="bg-secondary rounded-lg p-4 space-y-2">
-                    <div className="text-3xl font-bold text-primary">52%</div>
-                    <div className="text-sm text-muted-foreground">UX Improvement</div>
-                  </div>
-                  <div className="bg-secondary rounded-lg p-4 space-y-2">
-                    <div className="text-3xl font-bold text-primary">$65K</div>
-                    <div className="text-sm text-muted-foreground">Revenue Month 1</div>
-                  </div>
-                </div>
+          {/* Stats */}
+          <div className="grid grid-cols-2 gap-6">
+            {[
+              { value: "6+", label: "Years Experience" },
+              { value: "$100K+", label: "Cost Savings Delivered" },
+              { value: "98%", label: "Process Improvement" },
+              { value: "15+", label: "Enterprise Projects" },
+            ].map((stat, index) => (
+              <div
+                key={index}
+                className="bg-card/80 backdrop-blur-sm border border-border rounded-xl p-6 text-center"
+              >
+                <p className="text-3xl md:text-4xl font-bold text-primary mb-2">
+                  {stat.value}
+                </p>
+                <p className="text-sm text-muted-foreground">{stat.label}</p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
