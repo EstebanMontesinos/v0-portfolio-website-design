@@ -6,19 +6,23 @@ import { useState } from "react"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { LanguageToggle } from "@/components/language-toggle"
+import { useLanguage } from "@/lib/language-context"
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/projects", label: "Projects" },
-  { href: "/services", label: "Services" },
-  { href: "/recommendations", label: "Recommendations" },
-  { href: "/contact", label: "Contact" },
+type NavKey = "home" | "about" | "projects" | "services" | "recommendations" | "contact"
+
+const navLinks: { href: string; key: NavKey }[] = [
+  { href: "/", key: "home" },
+  { href: "/about", key: "about" },
+  { href: "/projects", key: "projects" },
+  { href: "/services", key: "services" },
+  { href: "/recommendations", key: "recommendations" },
+  { href: "/contact", key: "contact" },
 ]
 
 export function Navigation() {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { t } = useLanguage()
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
@@ -42,7 +46,7 @@ export function Navigation() {
                         : "text-muted-foreground"
                     )}
                   >
-                    {link.label}
+                    {t.nav[link.key]}
                   </Link>
                 </li>
               ))}
@@ -76,7 +80,7 @@ export function Navigation() {
                         : "text-muted-foreground"
                     )}
                   >
-                    {link.label}
+                    {t.nav[link.key]}
                   </Link>
                 </li>
               ))}

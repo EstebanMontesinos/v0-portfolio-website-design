@@ -40,18 +40,39 @@ const SYSTEM_PROMPT = `You are Esteban Montesinos's AI assistant on his professi
 Remember: You represent Esteban professionally. Be friendly but maintain a professional tone.`
 
 export async function POST(req: Request) {
-  const { messages, language }: { messages: UIMessage[]; language?: string } = await req.json()
+  try {
+    const { messages, language }: { messages: UIMessage[]; language?: string } = await req.json()
 
-  const systemWithLanguage = language === "es" 
-    ? SYSTEM_PROMPT + "\n\nIMPORTANT: The user prefers Spanish. Respond in Spanish."
-    : SYSTEM_PROMPT
+    const systemWithLanguage = language === "es" 
+      ? SYSTEM_PROMPT + "\n\nIMPORTANT: The user prefers Spanish. Respond in Spanish."
+      : SYSTEM_PROMPT
 
-  const result = streamText({
-    model: "openai/gpt-4o-mini",
-    system: systemWithLanguage,
-    messages: await convertToModelMessages(messages),
-    abortSignal: req.signal,
-  })
+    const result = streamText({
+      model: "openai/gpt-4o-mini",
+      system: systemWithLanguage,
+      messages: await convertToModelMessages(messages),
+      abortSignal: req.signal,
+    })
 
-  return result.toUIMessageStreamResponse()
+    return result.toUIMessageStreamResponse()
+  } catch (error) {
+    console.error("Chat API error:", error)
+    
+    // Check if it's an AI Gateway billing error
+    const errorMessage = error instanceof Error ? error.message : String(error)
+    if (errorMessage.includes("credit card") || errorMessage.includes("customer_verification")) {
+      return new Response(
+        JSON.stringify({ 
+          error: "AI Gateway requires setup. Please add a credit card to your Vercel account to unlock free AI credits.",
+          setupRequired: true 
+        }),
+        { status: 503, headers: { "Content-Type": "application/json" } }
+      )
+    }
+    
+    return new Response(
+      JSON.stringify({ error: "Failed to process chat request" }),
+      { status: 500, headers: { "Content-Type": "application/json" } }
+    )
+  }
 }

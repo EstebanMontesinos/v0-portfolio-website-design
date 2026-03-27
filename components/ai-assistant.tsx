@@ -4,13 +4,14 @@ import { useState, useRef, useEffect } from "react"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport } from "ai"
 import { useLanguage } from "@/lib/language-context"
-import { MessageCircle, X, Send, Bot, User, Sparkles, Calendar, ChevronRight } from "lucide-react"
+import { MessageCircle, X, Send, Bot, User, Sparkles, Calendar, ChevronRight, AlertCircle } from "lucide-react"
 
 export function AIAssistant() {
   const { language, t } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
   const [input, setInput] = useState("")
   const [showScheduler, setShowScheduler] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   
   const { messages, sendMessage, status } = useChat({
@@ -18,6 +19,13 @@ export function AIAssistant() {
       api: "/api/chat",
       body: { language }
     }),
+    onError: (err) => {
+      console.error("Chat error:", err)
+      setError(language === "es" 
+        ? "El asistente AI no esta disponible en este momento. Por favor intente mas tarde o use el formulario de contacto."
+        : "AI assistant is not available right now. Please try again later or use the contact form."
+      )
+    },
   })
 
   const isLoading = status === "streaming" || status === "submitted"
@@ -33,11 +41,13 @@ export function AIAssistant() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!input.trim() || isLoading) return
+    setError(null)
     sendMessage({ text: input })
     setInput("")
   }
 
   const handleSuggestedQuestion = (question: string) => {
+    setError(null)
     sendMessage({ text: question })
   }
 
@@ -175,6 +185,18 @@ export function AIAssistant() {
                     <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
                     <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
                   </div>
+                </div>
+              </div>
+            )}
+
+            {/* Error message */}
+            {error && (
+              <div className="flex gap-3">
+                <div className="shrink-0 w-8 h-8 bg-red-500/10 rounded-full flex items-center justify-center">
+                  <AlertCircle className="text-red-500" size={16} />
+                </div>
+                <div className="bg-red-500/10 border border-red-500/20 rounded-2xl rounded-tl-sm p-3 max-w-[85%]">
+                  <p className="text-sm text-red-400">{error}</p>
                 </div>
               </div>
             )}
