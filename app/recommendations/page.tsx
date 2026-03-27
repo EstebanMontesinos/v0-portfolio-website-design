@@ -157,7 +157,7 @@ export default function RecommendationsPage() {
                   Share Your Experience
                 </h2>
                 <p className="text-muted-foreground text-center mb-8">
-                  Have we worked together? I&apos;d love to hear about your experience.
+                  Have we worked together? I would love to hear about your experience.
                 </p>
 
                 {submitted ? (
