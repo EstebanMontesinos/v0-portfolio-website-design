@@ -197,6 +197,58 @@ const projects = [
     ],
     featured: false,
   },
+  {
+    title: "Automated Virtual Assistant: Codec",
+    company: "Personal Project",
+    description:
+      "Developed a voice-activated virtual assistant in Python leveraging natural language processing (NLP), speech recognition, and text-to-speech technologies. Integrated multiple APIs to automate tasks such as email handling, web navigation, real-time weather retrieval, YouTube content streaming, and Wikipedia data extraction.",
+    technologies: ["Python", "NLP", "Speech Recognition", "Text-to-Speech", "API Integration"],
+    outcomes: [
+      "Built modular and scalable architecture",
+      "Enabled seamless human-computer interaction",
+      "Integrated multiple third-party APIs",
+    ],
+    featured: false,
+  },
+  {
+    title: "Tax Automation Robot",
+    company: "Enterprise Solution",
+    description:
+      "Engineered an RPA-style automation solution to dynamically retrieve and process tax documents from enterprise systems, including ERP platforms such as SAP. Implemented multi-format data handling and workflow automation to reduce manual intervention and improve accuracy.",
+    technologies: ["RPA", "SAP Integration", "Data Processing", "Workflow Automation", "ERP Systems"],
+    outcomes: [
+      "Reduced manual intervention in tax compliance",
+      "Improved accuracy in document processing",
+      "Enhanced operational efficiency",
+    ],
+    featured: false,
+  },
+  {
+    title: "Flight Helper & Crosswind Calculator",
+    company: "Aviation Tools",
+    description:
+      "Built a full-stack web application using HTML, Bootstrap, and Python Flask to support flight log management and aviation-specific calculations. Developed a crosswind and headwind component calculator to improve flight planning and situational awareness.",
+    technologies: ["Python", "Flask", "HTML", "Bootstrap", "Aviation"],
+    outcomes: [
+      "Improved flight planning accuracy",
+      "Enhanced pilot situational awareness",
+      "Responsive UI for field use",
+    ],
+    featured: false,
+  },
+  {
+    title: "Computer Vision Lane Detection",
+    company: "Autonomous Systems",
+    description:
+      "Designed and implemented a real-time lane detection system using Python and OpenCV, applying advanced computer vision techniques. Developed a full perception pipeline including image preprocessing, Canny edge detection, ROI segmentation, and Hough Transform for lane identification.",
+    technologies: ["Python", "OpenCV", "Computer Vision", "Image Processing", "Autonomous Driving"],
+    outcomes: [
+      "Achieved real-time lane detection",
+      "Optimized for varying environmental conditions",
+      "Built complete perception pipeline",
+    ],
+    featured: false,
+  },
 ]
 
 export default function ProjectsPage() {

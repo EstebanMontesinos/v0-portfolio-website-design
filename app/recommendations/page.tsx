@@ -67,7 +67,7 @@ const testimonials = [
     name: "David Kim",
     role: "CFO",
     company: "Enterprise Client",
-    content: "Esteban's benefits reconciliation engine has saved us approximately $30,000 annually by eliminating billing discrepancies. His systematic approach to problem-solving and his ability to deliver measurable ROI makes him a standout consultant.",
+    content: "Esteban benefits reconciliation engine has saved us approximately $30,000 annually by eliminating billing discrepancies. His systematic approach to problem-solving and his ability to deliver measurable ROI makes him a standout consultant.",
     rating: 5,
     date: "2022",
   },
@@ -127,7 +127,7 @@ export default function RecommendationsPage() {
                     ))}
                   </div>
                   <p className="text-foreground leading-relaxed mb-6">
-                    &ldquo;{testimonial.content}&rdquo;
+                    {`"${testimonial.content}"`}
                   </p>
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
