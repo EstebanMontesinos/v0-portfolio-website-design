@@ -1,6 +1,6 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { YouTubeEmbed } from "@/components/youtube-embed"
+import { VideoBackground } from "@/components/video-background"
 import { Mail, Phone, Linkedin, MapPin, Send } from "lucide-react"
 import Link from "next/link"
 
@@ -30,9 +30,10 @@ const contactMethods = [
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen relative">
+      <VideoBackground videoId="9HaU8NjH7bI" opacity={0.85} />
       <Navigation />
-      <main className="pt-24 pb-16">
+      <main className="relative z-10 pt-24 pb-16">
         {/* Header Section */}
         <section className="mx-auto max-w-6xl px-6 py-16">
           <div className="max-w-3xl">
@@ -58,7 +59,7 @@ export default function ContactPage() {
                 href={method.href}
                 target={method.label === "LinkedIn" ? "_blank" : undefined}
                 rel={method.label === "LinkedIn" ? "noopener noreferrer" : undefined}
-                className="group bg-card border border-border rounded-xl p-6 hover:border-primary/50 transition-all"
+                className="group bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 hover:border-primary/50 transition-all"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
@@ -87,7 +88,7 @@ export default function ContactPage() {
               </p>
               
               <div className="space-y-6">
-                <div className="flex items-start gap-4">
+                <div className="flex items-start gap-4 bg-card/60 backdrop-blur-sm rounded-xl p-4 border border-border/50">
                   <div className="p-2 bg-primary/10 rounded-lg shrink-0">
                     <MapPin className="text-primary" size={20} />
                   </div>
@@ -100,7 +101,7 @@ export default function ContactPage() {
                   </div>
                 </div>
                 
-                <div className="flex items-start gap-4">
+                <div className="flex items-start gap-4 bg-card/60 backdrop-blur-sm rounded-xl p-4 border border-border/50">
                   <div className="p-2 bg-primary/10 rounded-lg shrink-0">
                     <Send className="text-primary" size={20} />
                   </div>
@@ -117,7 +118,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="bg-card border border-border rounded-2xl p-8">
+            <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8">
               <form className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div>
@@ -128,7 +129,7 @@ export default function ContactPage() {
                       type="text"
                       id="firstName"
                       name="firstName"
-                      className="w-full px-4 py-3 bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      className="w-full px-4 py-3 bg-background/80 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                       placeholder="John"
                     />
                   </div>
@@ -140,7 +141,7 @@ export default function ContactPage() {
                       type="text"
                       id="lastName"
                       name="lastName"
-                      className="w-full px-4 py-3 bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      className="w-full px-4 py-3 bg-background/80 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                       placeholder="Doe"
                     />
                   </div>
@@ -154,7 +155,7 @@ export default function ContactPage() {
                     type="email"
                     id="email"
                     name="email"
-                    className="w-full px-4 py-3 bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="w-full px-4 py-3 bg-background/80 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -167,7 +168,7 @@ export default function ContactPage() {
                     type="text"
                     id="subject"
                     name="subject"
-                    className="w-full px-4 py-3 bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="w-full px-4 py-3 bg-background/80 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                     placeholder="Project Inquiry"
                   />
                 </div>
@@ -180,7 +181,7 @@ export default function ContactPage() {
                     id="message"
                     name="message"
                     rows={5}
-                    className="w-full px-4 py-3 bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
+                    className="w-full px-4 py-3 bg-background/80 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
                     placeholder="Tell me about your project..."
                   />
                 </div>
@@ -197,22 +198,9 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Video Section */}
-        <section className="mx-auto max-w-4xl px-6 pb-16">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground mb-3">
-              Learn More About My Work
-            </h2>
-            <p className="text-muted-foreground">
-              See how I approach technology solutions and business challenges
-            </p>
-          </div>
-          <YouTubeEmbed videoId="9HaU8NjH7bI" title="Esteban Montesinos - Professional Overview" />
-        </section>
-
         {/* Availability */}
         <section className="mx-auto max-w-6xl px-6 py-16">
-          <div className="bg-secondary/30 border border-border rounded-2xl p-8 md:p-12 text-center">
+          <div className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12 text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
               Currently Available for Projects
             </h2>

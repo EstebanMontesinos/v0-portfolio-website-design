@@ -1,6 +1,6 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { YouTubeEmbed } from "@/components/youtube-embed"
+import { VideoBackground } from "@/components/video-background"
 import { GraduationCap, Award, Languages, Briefcase, Brain, Cpu, Cloud, Workflow } from "lucide-react"
 
 const experiences = [
@@ -91,13 +91,12 @@ const certifications = [
   "COSGC Award",
 ]
 
-const awards = ["Dean&apos;s List (2019, 2020)", "COSGC Award"]
-
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen relative">
+      <VideoBackground videoId="9HaU8NjH7bI" opacity={0.85} />
       <Navigation />
-      <main className="pt-24 pb-16">
+      <main className="relative z-10 pt-24 pb-16">
         {/* Header Section */}
         <section className="mx-auto max-w-6xl px-6 py-16">
           <div className="max-w-3xl">
@@ -132,19 +131,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Video Section */}
-        <section className="mx-auto max-w-4xl px-6 pb-16">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground mb-3">
-              Featured Introduction
-            </h2>
-            <p className="text-muted-foreground">
-              Learn more about my approach to technology and business solutions
-            </p>
-          </div>
-          <YouTubeEmbed videoId="9HaU8NjH7bI" title="Esteban Montesinos - Introduction" />
-        </section>
-
         {/* AI Capabilities Section */}
         <section className="mx-auto max-w-6xl px-6 pb-16">
           <h2 className="text-2xl font-bold tracking-tight text-foreground mb-8">
@@ -152,7 +138,7 @@ export default function AboutPage() {
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {aiCapabilities.map((capability) => (
-              <div key={capability.title} className="bg-card border border-border rounded-xl p-6 hover:border-primary/50 transition-colors">
+              <div key={capability.title} className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 hover:border-primary/50 transition-colors">
                 <div className="p-2 bg-primary/10 rounded-lg w-fit mb-4">
                   <capability.icon className="text-primary" size={24} />
                 </div>
@@ -166,7 +152,7 @@ export default function AboutPage() {
         {/* Info Cards */}
         <section className="mx-auto max-w-6xl px-6 pb-16">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-card border border-border rounded-xl p-6">
+            <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 bg-primary/10 rounded-lg">
                   <GraduationCap className="text-primary" size={20} />
@@ -179,7 +165,7 @@ export default function AboutPage() {
               <p className="text-sm text-primary mt-2">GPA: 3.7</p>
             </div>
 
-            <div className="bg-card border border-border rounded-xl p-6">
+            <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 bg-primary/10 rounded-lg">
                   <Award className="text-primary" size={20} />
@@ -195,7 +181,7 @@ export default function AboutPage() {
               </ul>
             </div>
 
-            <div className="bg-card border border-border rounded-xl p-6">
+            <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 bg-primary/10 rounded-lg">
                   <Languages className="text-primary" size={20} />
@@ -214,7 +200,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="bg-card border border-border rounded-xl p-6">
+            <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 bg-primary/10 rounded-lg">
                   <Briefcase className="text-primary" size={20} />
@@ -236,9 +222,9 @@ export default function AboutPage() {
           </h2>
           <div className="space-y-12">
             {experiences.map((exp, index) => (
-              <div key={index} className="relative pl-8 border-l-2 border-border">
+              <div key={index} className="relative pl-8 border-l-2 border-primary/30">
                 <div className="absolute left-0 top-0 w-3 h-3 -translate-x-[7px] bg-primary rounded-full" />
-                <div className="space-y-3">
+                <div className="space-y-3 bg-card/60 backdrop-blur-sm rounded-xl p-6 border border-border/50">
                   <span className="text-sm text-primary font-medium">{exp.period}</span>
                   <h3 className="text-xl font-semibold text-foreground">{exp.title}</h3>
                   <p className="text-muted-foreground">{exp.company}</p>
