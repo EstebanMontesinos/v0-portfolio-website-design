@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/lib/language-context'
 import { AIAssistant } from '@/components/ai-assistant'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
