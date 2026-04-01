@@ -8,39 +8,39 @@ const experiences = {
   en: [
     {
       period: "Jul 2022 — Present",
-      title: "Founder & Principal Consultant (CEO)",
+      title: "Founder & CEO | Principal Consultant & Project Manager",
       company: "Spark Byte Solutions",
       location: "Remote",
       description:
-        "Founded and led a consulting firm delivering automation-driven and AI-powered business solutions. Generated six-figure annual cost savings for enterprise clients, including Solairus Aviation. Pioneered AI integration strategies including LLM implementation, prompt engineering, and intelligent automation.",
-      skills: ["AI Integration", "LLMs", "Prompt Engineering", "Automation", "Consulting"],
+        "Founded and led a consulting firm delivering automation, orchestration, and AI-enabled business solutions across operations, finance, and identity systems. Generated six-figure annual cost savings by redesigning workflows and implementing end-to-end automation and data integration solutions.",
+      skills: ["AI Integration", "Workflow Orchestration", "Data Pipelines", "Project Management"],
       highlights: [
         "Six-figure annual cost savings for clients",
-        "Full lifecycle delivery of production-grade solutions",
-        "Strategic partner to executive stakeholders",
+        "Full lifecycle delivery (requirements → modeling → orchestration → deployment)",
+        "Strategic partner translating operational use cases into scalable systems",
       ],
     },
     {
       period: "Jun 2020 — Jun 2022",
-      title: "Senior Automation & Systems Software Engineer",
+      title: "Senior Automation Software Engineer | Technical Project Manager",
       company: "Solairus Aviation",
       location: "Irvine, CA",
       description:
-        "Led enterprise automation and integration solutions supporting operations, finance, and compliance. Served as primary technical owner across full lifecycle development. Re-engineered processes through API-driven automation improving scalability and governance.",
-      skills: ["Automation Frameworks", "API Integration", "System Architecture", "Data Pipelines"],
+        "Served as primary technical owner designing and deploying automation and integration systems across operations, finance, and compliance. Built orchestrated workflows and data pipelines connecting enterprise systems, automation platforms, and APIs.",
+      skills: ["Workflow Automation", "API Integration", "Data Pipelines", "Process Optimization"],
       highlights: [
-        "98% runtime improvement on critical processes",
-        "Built HR identity integration pipelines",
-        "Migrated 100K+ records with 99.6% success rate",
+        "Primary technical owner across full lifecycle development",
+        "Automated reporting, risk analysis, and business workflows",
+        "Designed data validation and transformation layers",
       ],
     },
     {
       period: "Jan 2020 — May 2020",
-      title: "Head Robotics Department",
+      title: "VP Robotics Department",
       company: "Western Colorado University",
       location: "Gunnison, CO",
       description:
-        "Led a team of 5 engineers to design and deliver a complete robotics system. Managed project planning, timelines, and milestones. Oversaw system architecture, integration, and testing.",
+        "Led a team of 5 engineers to design and deliver a robotics system from concept through deployment. Managed project planning, timelines, milestones, architecture, integration, and testing.",
       skills: ["Leadership", "Robotics", "System Design", "Team Management"],
       highlights: [
         "Led team of 5 engineers",
@@ -50,12 +50,12 @@ const experiences = {
     },
     {
       period: "Jun 2019 — Dec 2019",
-      title: "Business Process Solutions Analyst (RPA)",
+      title: "Business Process Solutions Analyst",
       company: "Deloitte",
       location: "Los Angeles, CA",
       description:
-        "Generated $65K+ revenue within first month through automation solution sales. Developed demo contributing to nationwide adoption. Supported Fortune 500 client engagements.",
-      skills: ["Automation Frameworks", "Process Automation", "Sales", "Consulting"],
+        "Generated $65K+ revenue within first month by designing and presenting automation-driven solutions. Built production-ready automation demo contributing to nationwide adoption across enterprise clients.",
+      skills: ["Automation Solutions", "Sales", "Consulting", "Enterprise Clients"],
       highlights: [
         "$65K+ revenue in first month",
         "Nationwide demo adoption",
@@ -66,39 +66,39 @@ const experiences = {
   es: [
     {
       period: "Jul 2022 — Presente",
-      title: "Fundador y Consultor Principal (CEO)",
+      title: "Fundador y CEO | Consultor Principal y Gerente de Proyectos",
       company: "Spark Byte Solutions",
       location: "Remoto",
       description:
-        "Funde y lidere una firma de consultoria que entrega soluciones empresariales impulsadas por automatizacion e IA. Genere ahorros anuales de seis cifras para clientes empresariales, incluyendo Solairus Aviation. Pionero en estrategias de integracion de IA incluyendo implementacion de LLMs, ingenieria de prompts y automatizacion inteligente.",
-      skills: ["Integracion IA", "LLMs", "Ingenieria de Prompts", "Automatizacion", "Consultoria"],
+        "Funde y lidere una firma de consultoria que entrega soluciones empresariales de automatizacion, orquestacion e IA en operaciones, finanzas y sistemas de identidad. Genere ahorros anuales de seis cifras rediseñando flujos de trabajo e implementando soluciones de automatizacion e integracion de datos de principio a fin.",
+      skills: ["Integracion IA", "Orquestacion de Flujos", "Pipelines de Datos", "Gestion de Proyectos"],
       highlights: [
         "Ahorros anuales de seis cifras para clientes",
-        "Entrega de ciclo completo de soluciones de produccion",
-        "Socio estrategico de ejecutivos",
+        "Entrega de ciclo completo (requisitos → modelado → orquestacion → despliegue)",
+        "Socio estrategico traduciendo casos de uso operativos en sistemas escalables",
       ],
     },
     {
       period: "Jun 2020 — Jun 2022",
-      title: "Ingeniero Senior de Automatizacion y Sistemas",
+      title: "Ingeniero Senior de Automatizacion | Gerente Tecnico de Proyectos",
       company: "Solairus Aviation",
       location: "Irvine, CA",
       description:
-        "Lidere soluciones de automatizacion e integracion empresarial apoyando operaciones, finanzas y cumplimiento. Fui el propietario tecnico principal durante todo el ciclo de desarrollo. Rediseñe procesos a traves de automatizacion basada en APIs mejorando escalabilidad y gobernanza.",
-      skills: ["Frameworks de Automatizacion", "Integracion API", "Arquitectura de Sistemas", "Pipelines de Datos"],
+        "Servi como propietario tecnico principal diseñando y desplegando sistemas de automatizacion e integracion en operaciones, finanzas y cumplimiento. Construi flujos de trabajo orquestados y pipelines de datos conectando sistemas empresariales, plataformas de automatizacion y APIs.",
+      skills: ["Automatizacion de Flujos", "Integracion API", "Pipelines de Datos", "Optimizacion de Procesos"],
       highlights: [
-        "98% de mejora en tiempo de ejecucion de procesos criticos",
-        "Construi pipelines de integracion de identidad HR",
-        "Migre 100K+ registros con 99.6% de exito",
+        "Propietario tecnico principal en todo el ciclo de desarrollo",
+        "Automatice reportes, analisis de riesgos y flujos de negocio",
+        "Diseñe capas de validacion y transformacion de datos",
       ],
     },
     {
       period: "Ene 2020 — May 2020",
-      title: "Jefe del Departamento de Robotica",
+      title: "VP Departamento de Robotica",
       company: "Western Colorado University",
       location: "Gunnison, CO",
       description:
-        "Lidere un equipo de 5 ingenieros para diseñar y entregar un sistema robotico completo. Gestione planificacion de proyectos, cronogramas e hitos. Supervise arquitectura del sistema, integracion y pruebas.",
+        "Lidere un equipo de 5 ingenieros para diseñar y entregar un sistema robotico desde el concepto hasta el despliegue. Gestione planificacion de proyectos, cronogramas, hitos, arquitectura, integracion y pruebas.",
       skills: ["Liderazgo", "Robotica", "Diseño de Sistemas", "Gestion de Equipos"],
       highlights: [
         "Lidere equipo de 5 ingenieros",
@@ -108,12 +108,12 @@ const experiences = {
     },
     {
       period: "Jun 2019 — Dic 2019",
-      title: "Analista de Soluciones de Procesos de Negocio (RPA)",
+      title: "Analista de Soluciones de Procesos de Negocio",
       company: "Deloitte",
       location: "Los Angeles, CA",
       description:
-        "Genere $65K+ de ingresos en el primer mes a traves de ventas de soluciones de automatizacion. Desarrolle demo que contribuyo a la adopcion nacional. Apoye compromisos con clientes Fortune 500.",
-      skills: ["Frameworks de Automatizacion", "Automatizacion de Procesos", "Ventas", "Consultoria"],
+        "Genere $65K+ de ingresos en el primer mes diseñando y presentando soluciones de automatizacion. Construi demo de automatizacion listo para produccion que contribuyo a la adopcion nacional en clientes empresariales.",
+      skills: ["Soluciones de Automatizacion", "Ventas", "Consultoria", "Clientes Empresariales"],
       highlights: [
         "$65K+ de ingresos en el primer mes",
         "Adopcion nacional del demo",
