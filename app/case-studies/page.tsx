@@ -181,8 +181,9 @@ export default function CaseStudiesPage() {
 
         {/* Featured Case Study */}
         <section className="mx-auto max-w-6xl px-6 mb-16">
-          <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl overflow-hidden">
-            <div className="p-8 md:p-12">
+          <Link href={`/case-studies/${featuredStudy.slug}`} className="block">
+            <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-colors">
+              <div className="p-8 md:p-12">
               <div className="flex items-center gap-4 mb-6">
                 <span className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-medium">
                   {t.featured}
@@ -228,18 +229,19 @@ export default function CaseStudiesPage() {
                   </span>
                 </div>
               </div>
+</div>
             </div>
-          </div>
+          </Link>
         </section>
 
         {/* Other Case Studies Grid */}
         <section className="mx-auto max-w-6xl px-6 mb-16">
           <div className="grid md:grid-cols-3 gap-6">
             {otherStudies.map((study, index) => (
-              <article
-                key={index}
-                className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 hover:border-primary/50 transition-colors"
-              >
+              <Link key={index} href={`/case-studies/${study.slug}`}>
+                <article
+                  className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 hover:border-primary/50 transition-colors h-full"
+                >
                 <div className="flex items-center gap-2 mb-4">
                   <span className="px-2 py-1 bg-secondary text-secondary-foreground rounded text-xs">
                     {study.category}
@@ -271,6 +273,7 @@ export default function CaseStudiesPage() {
                   <span>{study.date}</span>
                 </div>
               </article>
+              </Link>
             ))}
           </div>
         </section>
