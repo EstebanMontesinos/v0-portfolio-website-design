@@ -21,7 +21,7 @@ const experiences = {
       ],
     },
     {
-      period: "Jun 2020 — Jun 2022",
+      period: "Jun 2020 — Mar 2026",
       title: "Senior Automation Software Engineer | Technical Project Manager",
       company: "Solairus Aviation",
       location: "Irvine, CA",
@@ -35,17 +35,17 @@ const experiences = {
       ],
     },
     {
-      period: "Jan 2020 — May 2020",
-      title: "VP Robotics Department",
+      period: "Oct 2018 — May 2020",
+      title: "VP Robotics Department | Robotics Software Developer",
       company: "Western Colorado University",
       location: "Gunnison, CO",
       description:
-        "Led a team of 5 engineers to design and deliver a robotics system from concept through deployment. Managed project planning, timelines, milestones, architecture, integration, and testing.",
-      skills: ["Leadership", "Robotics", "System Design", "Team Management"],
+        "Led a team of 5 engineers to design and deliver a robotics system from concept through deployment. Developed and tested software for robotic and embedded systems. Managed project planning, timelines, milestones, architecture, integration, and testing.",
+      skills: ["Leadership", "Robotics", "System Design", "Embedded Systems", "Team Management"],
       highlights: [
         "Led team of 5 engineers",
         "Full system architecture ownership",
-        "On-time project delivery",
+        "Developed robotic and embedded software",
       ],
     },
     {
@@ -79,7 +79,7 @@ const experiences = {
       ],
     },
     {
-      period: "Jun 2020 — Jun 2022",
+      period: "Jun 2020 — Mar 2026",
       title: "Ingeniero Senior de Automatizacion | Gerente Tecnico de Proyectos",
       company: "Solairus Aviation",
       location: "Irvine, CA",
@@ -93,17 +93,17 @@ const experiences = {
       ],
     },
     {
-      period: "Ene 2020 — May 2020",
-      title: "VP Departamento de Robotica",
+      period: "Oct 2018 — May 2020",
+      title: "VP Departamento de Robotica | Desarrollador de Software de Robotica",
       company: "Western Colorado University",
       location: "Gunnison, CO",
       description:
-        "Lidere un equipo de 5 ingenieros para diseñar y entregar un sistema robotico desde el concepto hasta el despliegue. Gestione planificacion de proyectos, cronogramas, hitos, arquitectura, integracion y pruebas.",
-      skills: ["Liderazgo", "Robotica", "Diseño de Sistemas", "Gestion de Equipos"],
+        "Lidere un equipo de 5 ingenieros para diseñar y entregar un sistema robotico desde el concepto hasta el despliegue. Desarrolle y probe software para sistemas roboticos y embebidos. Gestione planificacion de proyectos, cronogramas, hitos, arquitectura, integracion y pruebas.",
+      skills: ["Liderazgo", "Robotica", "Diseño de Sistemas", "Sistemas Embebidos", "Gestion de Equipos"],
       highlights: [
         "Lidere equipo de 5 ingenieros",
         "Propiedad completa de arquitectura del sistema",
-        "Entrega del proyecto a tiempo",
+        "Desarrolle software robotico y embebido",
       ],
     },
     {

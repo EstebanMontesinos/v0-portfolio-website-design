@@ -29,7 +29,7 @@ const experiences = [
     },
   },
   {
-    period: "Jun 2020 – Jun 2022",
+    period: "Jun 2020 – Mar 2026",
     title: { en: "Senior Automation Software Engineer | Technical Project Manager", es: "Ingeniero Senior de Automatizacion | Gerente Tecnico de Proyectos" },
     company: "Solairus Aviation",
     highlights: {
@@ -67,31 +67,20 @@ const experiences = [
     },
   },
   {
-    period: "Jan 2020 – May 2020",
-    title: { en: "VP Robotics Department", es: "VP Departamento de Robotica" },
+    period: "Oct 2018 – May 2020",
+    title: { en: "VP Robotics Department | Robotics Software Developer", es: "VP Departamento de Robotica | Desarrollador de Software de Robotica" },
     company: "Western Colorado University",
     highlights: {
       en: [
         "Led a team of 5 engineers to design and deliver a robotics system from concept through deployment",
-        "Managed project planning, timelines, milestones, architecture, integration, and testing",
-      ],
-      es: [
-        "Lidere un equipo de 5 ingenieros para diseñar y entregar un sistema robotico desde el concepto hasta el despliegue",
-        "Gestione planificacion de proyectos, cronogramas, hitos, arquitectura, integracion y pruebas",
-      ],
-    },
-  },
-  {
-    period: "Oct 2018 – May 2019",
-    title: { en: "Robotics Software Developer", es: "Desarrollador de Software de Robotica" },
-    company: "Western Colorado University",
-    highlights: {
-      en: [
         "Developed and tested software for robotic and embedded systems",
+        "Managed project planning, timelines, milestones, architecture, integration, and testing",
         "Collaborated on system integration and performance optimization",
       ],
       es: [
+        "Lidere un equipo de 5 ingenieros para diseñar y entregar un sistema robotico desde el concepto hasta el despliegue",
         "Desarrolle y probe software para sistemas roboticos y embebidos",
+        "Gestione planificacion de proyectos, cronogramas, hitos, arquitectura, integracion y pruebas",
         "Colabore en integracion de sistemas y optimizacion de rendimiento",
       ],
     },
@@ -147,16 +136,16 @@ const aiCapabilities = {
 
 const skills = {
   en: {
-    projectManagement: ["Project Planning", "Stakeholder Management", "Scope & Timeline Management", "Risk Management", "Agile"],
-    technical: ["Python", "SQL", "JavaScript", "Java", "C#", "System Design", "REST APIs", "Microservices"],
-    automation: ["Workflow Automation", "API Integration", "Data Pipelines", "Process Optimization"],
-    tools: ["AWS"],
+    projectManagement: ["Project Planning", "Stakeholder Management", "Scope & Timeline Management", "Risk Management", "Agile/Scrum"],
+    technical: ["Python", "TypeScript", "JavaScript", "SQL", "Java", "Go", "C#", "React", "Next.js", "Node.js", "FastAPI", "Django"],
+    automation: ["Workflow Automation", "API Integration", "Data Pipelines", "CI/CD", "Docker", "Kubernetes", "Terraform"],
+    tools: ["AWS", "Azure", "PostgreSQL", "MongoDB", "Redis", "Git", "GitHub Actions", "OpenAI APIs", "LangChain"],
   },
   es: {
-    projectManagement: ["Planificacion de Proyectos", "Gestion de Stakeholders", "Gestion de Alcance y Cronograma", "Gestion de Riesgos", "Agile"],
-    technical: ["Python", "SQL", "JavaScript", "Java", "C#", "Diseño de Sistemas", "REST APIs", "Microservicios"],
-    automation: ["Automatizacion de Flujos", "Integracion API", "Pipelines de Datos", "Optimizacion de Procesos"],
-    tools: ["AWS"],
+    projectManagement: ["Planificacion de Proyectos", "Gestion de Stakeholders", "Gestion de Alcance y Cronograma", "Gestion de Riesgos", "Agile/Scrum"],
+    technical: ["Python", "TypeScript", "JavaScript", "SQL", "Java", "Go", "C#", "React", "Next.js", "Node.js", "FastAPI", "Django"],
+    automation: ["Automatizacion de Flujos", "Integracion API", "Pipelines de Datos", "CI/CD", "Docker", "Kubernetes", "Terraform"],
+    tools: ["AWS", "Azure", "PostgreSQL", "MongoDB", "Redis", "Git", "GitHub Actions", "OpenAI APIs", "LangChain"],
   },
 }
 
