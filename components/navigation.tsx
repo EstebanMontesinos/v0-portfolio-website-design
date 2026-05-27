@@ -8,12 +8,13 @@ import { cn } from "@/lib/utils"
 import { LanguageToggle } from "@/components/language-toggle"
 import { useLanguage } from "@/lib/language-context"
 
-type NavKey = "home" | "about" | "projects" | "services" | "recommendations" | "contact"
+type NavKey = "home" | "about" | "projects" | "caseStudies" | "services" | "recommendations" | "contact"
 
 const navLinks: { href: string; key: NavKey }[] = [
   { href: "/", key: "home" },
   { href: "/about", key: "about" },
   { href: "/projects", key: "projects" },
+  { href: "/case-studies", key: "caseStudies" },
   { href: "/services", key: "services" },
   { href: "/recommendations", key: "recommendations" },
   { href: "/contact", key: "contact" },

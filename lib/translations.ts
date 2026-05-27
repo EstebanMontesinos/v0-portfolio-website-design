@@ -7,6 +7,7 @@ export const translations = {
       home: "Home",
       about: "About",
       projects: "Projects",
+      caseStudies: "Case Studies",
       services: "Services",
       recommendations: "Recommendations",
       contact: "Contact",
@@ -186,13 +187,14 @@ export const translations = {
   },
   es: {
     // Navigation
-    nav: {
-      home: "Inicio",
-      about: "Acerca",
-      projects: "Proyectos",
-      services: "Servicios",
-      recommendations: "Recomendaciones",
-      contact: "Contacto",
+nav: {
+  home: "Inicio",
+  about: "Acerca",
+  projects: "Proyectos",
+  caseStudies: "Casos de Estudio",
+  services: "Servicios",
+  recommendations: "Recomendaciones",
+  contact: "Contacto",
     },
     // Home page
     home: {

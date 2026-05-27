@@ -3,16 +3,71 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/lib/language-context'
 import { AIAssistant } from '@/components/ai-assistant'
-import { SpeedInsights } from '@vercel/speed-insights/next'
+import { StructuredData } from '@/components/structured-data'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Esteban Montesinos | Software Engineer & Business Consultant',
-  description: 'Esteban Montesinos - Senior Software Engineer and Business Consultant with 6+ years of experience in AI integration, intelligent automation, full-stack development, and system architecture. Delivering measurable business impact through end-to-end technology solutions.',
+  metadataBase: new URL('https://estebanmontesinos.com'),
+  title: {
+    default: 'Esteban Montesinos | AI Automation Consultant & Software Engineer',
+    template: '%s | Esteban Montesinos',
+  },
+  description: 'AI automation consultant helping companies save $100K+ through intelligent workflow automation, LLM integration, and custom software development. 6+ years of experience in full-stack development and system architecture.',
+  keywords: [
+    'AI automation consultant',
+    'LLM integration developer',
+    'workflow automation specialist',
+    'RPA consultant',
+    'full-stack developer',
+    'Python developer',
+    'TypeScript developer',
+    'React developer',
+    'Next.js developer',
+    'AI consultant freelance',
+    'automation engineer',
+    'software consultant',
+  ],
+  authors: [{ name: 'Esteban Montesinos', url: 'https://estebanmontesinos.com' }],
+  creator: 'Esteban Montesinos',
+  publisher: 'Esteban Montesinos',
   generator: 'v0.app',
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    alternateLocale: 'es_ES',
+    url: 'https://estebanmontesinos.com',
+    siteName: 'Esteban Montesinos',
+    title: 'Esteban Montesinos | AI Automation Consultant & Software Engineer',
+    description: 'AI automation consultant helping companies save $100K+ through intelligent workflow automation, LLM integration, and custom software development.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Esteban Montesinos - AI Automation Consultant',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Esteban Montesinos | AI Automation Consultant',
+    description: 'AI automation consultant helping companies save $100K+ through intelligent workflow automation and LLM integration.',
+    images: ['/og-image.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   icons: {
     icon: [
       {
@@ -30,6 +85,9 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
+  verification: {
+    google: 'your-google-verification-code',
+  },
 }
 
 export default function RootLayout({
@@ -38,7 +96,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-background">
+      <head>
+        <StructuredData />
+      </head>
       <body className="font-sans antialiased">
         <LanguageProvider>
           {children}
