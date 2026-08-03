@@ -6,10 +6,10 @@ export function StructuredData() {
     jobTitle: "Senior Software Engineer & AI Automation Consultant",
     description:
       "Senior Software Engineer and Business Consultant specializing in AI integration, intelligent automation, and full-stack development. Helping companies save $100K+ through workflow automation.",
-    url: "https://estebanmontesinos.com",
+    url: "https://www.estebanmontesinos.org",
     sameAs: [
-      "https://linkedin.com/in/estebanmontesinos",
-      "https://github.com/estebanmontesinos",
+      "https://www.linkedin.com/in/edavidmontesinos",
+      "https://github.com/EstebanMontesinos",
     ],
     knowsAbout: [
       "AI Integration",
@@ -61,7 +61,11 @@ export function StructuredData() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Esteban Montesinos - AI Automation Consultant",
+<<<<<<< HEAD
     url: "https://estebanmontesinos.com",
+=======
+    url: "https://www.estebanmontesinos.org",
+>>>>>>> 798d6cf (Modified crawling mechanism)
     description:
       "Portfolio and consulting services for AI automation, LLM integration, and custom software development.",
     author: {

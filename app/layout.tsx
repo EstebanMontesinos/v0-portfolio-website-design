@@ -10,7 +10,7 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://estebanmontesinos.com'),
+  metadataBase: new URL('https://www.estebanmontesinos.org'),
   title: {
     default: 'Esteban Montesinos | AI Automation Consultant & Software Engineer',
     template: '%s | Esteban Montesinos',
@@ -30,15 +30,18 @@ export const metadata: Metadata = {
     'automation engineer',
     'software consultant',
   ],
-  authors: [{ name: 'Esteban Montesinos', url: 'https://estebanmontesinos.com' }],
+  authors: [{ name: 'Esteban Montesinos', url: 'https://www.estebanmontesinos.org' }],
   creator: 'Esteban Montesinos',
   publisher: 'Esteban Montesinos',
   generator: 'v0.app',
+  alternates: {
+    canonical: 'https://www.estebanmontesinos.org',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     alternateLocale: 'es_ES',
-    url: 'https://estebanmontesinos.com',
+    url: 'https://www.estebanmontesinos.org',
     siteName: 'Esteban Montesinos',
     title: 'Esteban Montesinos | AI Automation Consultant & Software Engineer',
     description: 'AI automation consultant helping companies save $100K+ through intelligent workflow automation, LLM integration, and custom software development.',
@@ -86,7 +89,9 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
   verification: {
-    google: 'your-google-verification-code',
+    // Replace with the real verification string from
+    // https://search.google.com/search-console -> Settings -> Ownership verification -> HTML tag
+    google: 'REPLACE_WITH_REAL_GOOGLE_SEARCH_CONSOLE_CODE',
   },
 }
 
