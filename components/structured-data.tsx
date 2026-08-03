@@ -61,11 +61,7 @@ export function StructuredData() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Esteban Montesinos - AI Automation Consultant",
-<<<<<<< HEAD
-    url: "https://estebanmontesinos.com",
-=======
     url: "https://www.estebanmontesinos.org",
->>>>>>> 798d6cf (Modified crawling mechanism)
     description:
       "Portfolio and consulting services for AI automation, LLM integration, and custom software development.",
     author: {
