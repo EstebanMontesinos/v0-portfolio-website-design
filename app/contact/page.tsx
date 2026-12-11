@@ -32,8 +32,8 @@ export default function ContactPage() {
     {
       icon: Mail,
       label: t.contact.email,
-      value: "esteban.montesinos.services@gmail.com",
-      href: "mailto:esteban.montesinos.services@gmail.com",
+      value: "contact@sparkbytesolutions.net",
+      href: "mailto:contact@sparkbytesolutions.net",
       description: t.contact.emailDesc,
     },
     {

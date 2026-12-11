@@ -3,269 +3,11 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { VideoBackground } from "@/components/video-background"
-import { ExternalLink, ArrowRight, Shield, Database, Workflow, TrendingUp, Server, FileSearch, Plane, Users, Calculator, BarChart3, FileText, Bot, Receipt, Clock, FolderSync, Search, Briefcase, Cpu, Droplets, Mic, FileSpreadsheet, Wind, Eye } from "lucide-react"
+import { ExternalLink, ArrowRight, Shield, Database, Workflow, TrendingUp } from "lucide-react"
+import { projects, projectIcons } from "@/lib/projects"
 import Link from "next/link"
 import Image from "next/image"
 import { useLanguage } from "@/lib/language-context"
-
-const projectIcons: Record<string, React.ElementType> = {
-  "Month-End Reporting Transformation": TrendingUp,
-  "Certify Feed Report Pipeline": Database,
-  "Flight Log Verification System": FileSearch,
-  "HR Identity Integration Pipeline": Workflow,
-  "MFA Testing Automation": Shield,
-  "Benefits Billing & Reconciliation Engine": Receipt,
-  "Fatigue Meter Safety Analytics": Clock,
-  "Reflective Process Cost Optimization": FolderSync,
-  "Taleo to ICIMS Migration": Search,
-  "Conformity Search Document Engine": FileText,
-  "Business Process Automation Suite": Briefcase,
-  "RPA Sales Demonstration Platform": BarChart3,
-  "Robotics System Architecture": Cpu,
-  "IoT Data Collection Platform": Droplets,
-  "Automated Virtual Assistant: Codec": Mic,
-  "Tax Automation Robot": FileSpreadsheet,
-  "Flight Helper & Crosswind Calculator": Wind,
-  "Computer Vision Lane Detection": Eye,
-  default: Server,
-}
-
-const projects = [
-  {
-    title: "Month-End Reporting Transformation",
-    company: "Solairus Aviation",
-    description:
-      "Took ownership of a failing, undocumented enterprise reporting process and transformed it into a robust, scalable automation. Reconstructed missing logic, migrated legacy components to modern Chrome-based automation, and optimized Excel automation stability via framework tuning.",
-    technologies: ["Automation", "Excel Automation", "Process Re-engineering", "Chrome Automation"],
-    outcomes: [
-      "Reduced runtime from ~2 weeks to ~6 hours (~98% improvement)",
-      "Delivered urgent production run within 12 hours during refactor",
-      "Created fully documented, supportable system",
-    ],
-    featured: true,
-  },
-  {
-    title: "Certify Feed Report Pipeline",
-    company: "Solairus Aviation",
-    description:
-      "Redesigned a critical daily financial reporting pipeline to dramatically improve speed and reliability. Replaced legacy Excel dependencies with API/database-driven architecture, built failover mechanisms, and implemented automated FTP uploads with stakeholder notifications.",
-    technologies: ["Automation", "REST APIs", "SQL", "FTP Automation", "Data Pipelines"],
-    outcomes: [
-      "Reduced runtime from 10-15 minutes to ~40-55 seconds",
-      "Eliminated manual bottlenecks and increased system resilience",
-      "Delivered scalable, modernized reporting pipeline",
-    ],
-    featured: true,
-  },
-  {
-    title: "Flight Log Verification System",
-    company: "Solairus Aviation",
-    description:
-      "Engineered a mission-critical automation for validating aviation flight logs, ensuring compliance, accuracy, and synchronization across operational systems. Diagnosed and resolved a critical stack overflow issue by re-architecting recursive logic into optimized structures.",
-    technologies: ["Automation", "Avianis Integration", "API-driven Architecture", "Compliance Systems"],
-    outcomes: [
-      "Eliminated execution failures and recursion risks",
-      "Increased throughput for compliance-critical workflow",
-      "Ensured consistent and auditable verification processes",
-    ],
-    featured: true,
-  },
-  {
-    title: "HR Identity Integration Pipeline",
-    company: "Solairus Aviation",
-    description:
-      "Engineered a scalable integration pipeline to synchronize HRIS and identity systems (Paycom to Okta). Designed handling for 6 distinct exception classes and replaced inefficient logic with indexed filtering algorithms to solve performance bottlenecks.",
-    technologies: ["Automation", "Okta API", "Paycom Integration", "Data Transformation"],
-    outcomes: [
-      "Reduced runtime from 6-7 minutes to ~30-45 seconds",
-      "Improved compliance and downstream data quality",
-      "Created reusable integration architecture for HR systems",
-    ],
-    featured: true,
-  },
-  {
-    title: "MFA Testing Automation",
-    company: "Solairus Aviation",
-    description:
-      "Designed an automated framework to test and monitor MFA compliance organization-wide. Built a randomized selection algorithm ensuring equitable departmental coverage, collected and analyzed results to identify risk patterns, and architected the system to run securely on a dedicated VM over VPN.",
-    technologies: ["Automation", "Security Testing", "Risk Analytics", "VPN Infrastructure", "Randomization Algorithms"],
-    outcomes: [
-      "Established scalable, unbiased MFA testing framework",
-      "Improved organizational security posture and training insights",
-      "Successfully validated through internal testing - ready for deployment",
-    ],
-    featured: true,
-  },
-  {
-    title: "Benefits Billing & Reconciliation Engine",
-    company: "Solairus Aviation",
-    description:
-      "Built a precision-focused automation to eliminate reconciliation errors and improve financial oversight. Compared provider invoices with Paycom reports, flagged discrepancies, and automated exception routing for targeted resolution.",
-    technologies: ["Automation", "Paycom", "Financial Reconciliation", "Data Validation"],
-    outcomes: [
-      "Generated ~$30K annual savings",
-      "Eliminated recurring reconciliation errors",
-      "Reduced manual review workload significantly",
-    ],
-    featured: false,
-  },
-  {
-    title: "Fatigue Meter Safety Analytics",
-    company: "Solairus Aviation",
-    description:
-      "Developed a data-driven automation enhancing operational safety by proactively identifying fatigue risks across flight crews. Integrated with Pulsar FatigueMeter API for real-time risk analysis and generated actionable reports for leadership.",
-    technologies: ["Automation", "Pulsar API", "Predictive Analytics", "Safety Compliance"],
-    outcomes: [
-      "Enabled proactive fatigue risk mitigation",
-      "Improved scheduling decisions and safety compliance",
-      "Transformed raw data into operational intelligence",
-    ],
-    featured: false,
-  },
-  {
-    title: "Reflective Process Cost Optimization",
-    company: "Solairus Aviation",
-    description:
-      "Led a critical system migration that directly reduced operational costs and improved data integrity. Built peer-to-peer FTP architecture, resolved UUID mismatches across systems, and automated user lifecycle management.",
-    technologies: ["Automation", "FTP Architecture", "UUID Resolution", "User Lifecycle Management"],
-    outcomes: [
-      "Delivered ~$42K annual savings",
-      "Reduced active users from ~1,100 to 857",
-      "Created standardized, auditable HR data pipeline",
-    ],
-    featured: false,
-  },
-  {
-    title: "Taleo to ICIMS Migration",
-    company: "Solairus Aviation",
-    description:
-      "Executed a high-pressure, large-scale data migration (~100K records) under extreme time constraints. Processed thousands of compressed files, reconstructed datasets, cross-referenced attachments, and implemented tracking for data integrity.",
-    technologies: ["Automation", "Data Migration", "File Processing", "ICIMS Integration"],
-    outcomes: [
-      "Migrated ~100,000 records with ~99.6% success rate",
-      "Delivered within ~1.5 days despite fragmented sources",
-      "Ensured auditability and clean transition to ICIMS",
-    ],
-    featured: false,
-  },
-  {
-    title: "Conformity Search Document Engine",
-    company: "Solairus Aviation",
-    description:
-      "Built a scalable automation to perform high-volume, structured searches across aviation documentation. Automated Adobe Acrobat workflows, extracted results into structured CSV outputs, and enabled parallel processing for multi-file handling.",
-    technologies: ["Automation", "Adobe Acrobat", "Document Intelligence", "Parallel Processing"],
-    outcomes: [
-      "Reduced manual document validation effort dramatically",
-      "Delivered fast, auditable, repeatable reporting",
-      "Increased accuracy in compliance verification workflows",
-    ],
-    featured: false,
-  },
-  {
-    title: "Business Process Automation Suite",
-    company: "Spark Byte Solutions",
-    description:
-      "Built scalable, production-grade automation and AI-powered solutions for enterprise clients. Focused on workflow optimization across finance and operations, delivering measurable ROI through strategic technical implementation.",
-    technologies: ["RPA", "AI Integration", "Python", "LLMs", "Database Systems"],
-    outcomes: [
-      "Delivered solutions to Fortune 500 companies",
-      "Achieved rapid time-to-value for clients",
-      "Built reusable automation frameworks",
-    ],
-    featured: false,
-  },
-  {
-    title: "RPA Sales Demonstration Platform",
-    company: "Deloitte",
-    description:
-      "Developed a compelling automation demonstration that showcased RPA capabilities to potential clients. The demo contributed to nationwide adoption and helped secure significant client engagements.",
-    technologies: ["Automation", "UiPath", "Process Automation"],
-    outcomes: [
-      "Generated $65K+ revenue in first month",
-      "Contributed to nationwide adoption",
-      "Supported Fortune 500 client wins",
-    ],
-    featured: false,
-  },
-  {
-    title: "Robotics System Architecture",
-    company: "Western Colorado University",
-    description:
-      "Led a team of 5 engineers in designing and delivering a complete robotics system. Oversaw architecture decisions, integration testing, and project management from concept to deployment.",
-    technologies: ["C++", "Embedded Systems", "Robotics", "System Design"],
-    outcomes: [
-      "Successfully delivered functional robotics system",
-      "Managed team of 5 engineers",
-      "Completed within project timeline",
-    ],
-    featured: false,
-  },
-  {
-    title: "IoT Data Collection Platform",
-    company: "Water Check EC",
-    description:
-      "Built an end-to-end IoT system for real-time environmental data collection. The full-stack application integrated hardware sensors with a user-friendly web interface for data visualization and analysis.",
-    technologies: ["JavaScript", "IoT", "Full-Stack", "Database Design"],
-    outcomes: [
-      "Improved UX by 52%",
-      "Enabled real-time data monitoring",
-      "Integrated hardware and software seamlessly",
-    ],
-    featured: false,
-  },
-  {
-    title: "Automated Virtual Assistant: Codec",
-    company: "Personal Project",
-    description:
-      "Developed a voice-activated virtual assistant in Python leveraging natural language processing (NLP), speech recognition, and text-to-speech technologies. Integrated multiple APIs to automate tasks such as email handling, web navigation, real-time weather retrieval, YouTube content streaming, and Wikipedia data extraction.",
-    technologies: ["Python", "NLP", "Speech Recognition", "Text-to-Speech", "API Integration"],
-    outcomes: [
-      "Built modular and scalable architecture",
-      "Enabled seamless human-computer interaction",
-      "Integrated multiple third-party APIs",
-    ],
-    featured: false,
-  },
-  {
-    title: "Tax Automation Robot",
-    company: "Enterprise Solution",
-    description:
-      "Engineered an RPA-style automation solution to dynamically retrieve and process tax documents from enterprise systems, including ERP platforms such as SAP. Implemented multi-format data handling and workflow automation to reduce manual intervention and improve accuracy.",
-    technologies: ["RPA", "SAP Integration", "Data Processing", "Workflow Automation", "ERP Systems"],
-    outcomes: [
-      "Reduced manual intervention in tax compliance",
-      "Improved accuracy in document processing",
-      "Enhanced operational efficiency",
-    ],
-    featured: false,
-  },
-  {
-    title: "Flight Helper & Crosswind Calculator",
-    company: "Aviation Tools",
-    description:
-      "Built a full-stack web application using HTML, Bootstrap, and Python Flask to support flight log management and aviation-specific calculations. Developed a crosswind and headwind component calculator to improve flight planning and situational awareness.",
-    technologies: ["Python", "Flask", "HTML", "Bootstrap", "Aviation"],
-    outcomes: [
-      "Improved flight planning accuracy",
-      "Enhanced pilot situational awareness",
-      "Responsive UI for field use",
-    ],
-    featured: false,
-  },
-  {
-    title: "Computer Vision Lane Detection",
-    company: "Autonomous Systems",
-    description:
-      "Designed and implemented a real-time lane detection system using Python and OpenCV, applying advanced computer vision techniques. Developed a full perception pipeline including image preprocessing, Canny edge detection, ROI segmentation, and Hough Transform for lane identification.",
-    technologies: ["Python", "OpenCV", "Computer Vision", "Image Processing", "Autonomous Driving"],
-    outcomes: [
-      "Achieved real-time lane detection",
-      "Optimized for varying environmental conditions",
-      "Built complete perception pipeline",
-    ],
-    featured: false,
-  },
-]
 
 export default function ProjectsPage() {
   const { t } = useLanguage()
@@ -293,7 +35,7 @@ export default function ProjectsPage() {
                 />
               </div>
               <div className="absolute -bottom-2 -right-2 bg-primary text-primary-foreground text-xs font-medium px-3 py-1 rounded-full">
-                15+ Projects
+                25+ Projects
               </div>
             </div>
             <div className="flex-1">
@@ -317,9 +59,10 @@ export default function ProjectsPage() {
             {featuredProjects.map((project, index) => {
               const IconComponent = projectIcons[project.title] || projectIcons.default
               return (
-              <div
-                key={index}
-                className="group bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 hover:border-primary/50 transition-all"
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className="block group bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-8 hover:border-primary/50 transition-all"
               >
                 <div className="grid lg:grid-cols-[1fr_300px] gap-8">
                   <div className="space-y-4">
@@ -367,7 +110,10 @@ export default function ProjectsPage() {
                     </ul>
                   </div>
                 </div>
-              </div>
+                <p className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  View project details <ArrowRight size={14} />
+                </p>
+              </Link>
             )})}
           </div>
         </section>
@@ -416,9 +162,10 @@ export default function ProjectsPage() {
             {otherProjects.map((project, index) => {
               const IconComponent = projectIcons[project.title] || projectIcons.default
               return (
-              <div
-                key={index}
-                className="group bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 hover:border-primary/50 transition-all"
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className="flex flex-col group bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 hover:border-primary/50 transition-all"
               >
                 <div className="flex items-start gap-3 mb-4">
                   <div className="p-2 bg-primary/10 rounded-lg shrink-0">
@@ -431,7 +178,12 @@ export default function ProjectsPage() {
                     </h3>
                   </div>
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                {project.status && (
+                  <span className="inline-block mb-3 text-xs px-2 py-0.5 rounded-full border border-primary/40 text-primary">
+                    {project.status}
+                  </span>
+                )}
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-4">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -444,7 +196,10 @@ export default function ProjectsPage() {
                     </span>
                   ))}
                 </div>
-              </div>
+                <p className="mt-auto pt-4 inline-flex items-center gap-1 text-xs font-medium text-primary">
+                  Details <ArrowRight size={12} />
+                </p>
+              </Link>
             )})}
           </div>
         </section>

@@ -3,6 +3,7 @@ import { Footer } from "@/components/footer"
 import { HeroSection } from "@/components/hero-section"
 import { SkillsSection } from "@/components/skills-section"
 import { ExperienceSection } from "@/components/experience-section"
+import { TestimonialsSection } from "@/components/testimonials-section"
 
 export default function HomePage() {
   return (
@@ -12,6 +13,7 @@ export default function HomePage() {
         <HeroSection />
         <SkillsSection />
         <ExperienceSection />
+        <TestimonialsSection />
       </main>
       <Footer />
     </div>

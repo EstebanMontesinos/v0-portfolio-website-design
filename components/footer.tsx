@@ -35,7 +35,7 @@ export function Footer() {
               <Linkedin size={20} />
             </Link>
             <Link
-              href="mailto:esteban.montesinos.services@gmail.com"
+              href="mailto:contact@sparkbytesolutions.net"
               className="text-muted-foreground hover:text-primary transition-colors"
               aria-label="Email"
             >

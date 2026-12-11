@@ -9,15 +9,15 @@ export function HeroSection() {
   const { language, t } = useLanguage()
   
   const stats = language === "es" ? [
-    { value: "6+", label: "Años de Experiencia" },
+    { value: "8+", label: "Años de Experiencia" },
     { value: "$100K+", label: "Ahorros Generados" },
-    { value: "98%", label: "Mejora de Procesos" },
-    { value: "15+", label: "Proyectos Empresariales" },
+    { value: "~98%", label: "Reporte Mensual Más Rápido" },
+    { value: "25+", label: "Proyectos Entregados" },
   ] : [
-    { value: "6+", label: "Years Experience" },
+    { value: "8+", label: "Years Experience" },
     { value: "$100K+", label: "Cost Savings Delivered" },
-    { value: "98%", label: "Process Improvement" },
-    { value: "15+", label: "Enterprise Projects" },
+    { value: "~98%", label: "Faster Month-End Reporting" },
+    { value: "25+", label: "Projects Delivered" },
   ]
 
   return (
@@ -78,8 +78,8 @@ export function HeroSection() {
           {/* Description */}
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-8">
             {language === "es" 
-              ? "6+ años creando soluciones de principio a fin en integracion de IA, automatizacion inteligente, desarrollo full-stack y arquitectura de sistemas. Transformando desafios complejos en exito empresarial medible."
-              : "6+ years crafting end-to-end solutions in AI integration, intelligent automation, full-stack development, and system architecture. Transforming complex challenges into measurable business success."}
+              ? "8+ años creando soluciones de principio a fin en integracion de IA, automatizacion inteligente, desarrollo full-stack y arquitectura de sistemas. Transformando desafios complejos en exito empresarial medible."
+              : "8+ years crafting end-to-end solutions in AI integration, intelligent automation, full-stack development, and system architecture. Transforming complex challenges into measurable business success."}
           </p>
 
           {/* CTA Buttons */}

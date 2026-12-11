@@ -127,13 +127,13 @@ const sectionText = {
   en: {
     careerJourney: "Career Journey",
     professionalExperience: "Professional Experience",
-    description: "Over six years of progressive experience spanning automation, AI integration, full-stack development, and technical leadership across multiple industries.",
+    description: "Over eight years of progressive experience spanning automation, AI integration, full-stack development, and technical leadership across multiple industries.",
     viewFullResume: "View Full Resume",
   },
   es: {
     careerJourney: "Trayectoria Profesional",
     professionalExperience: "Experiencia Profesional",
-    description: "Mas de seis años de experiencia progresiva abarcando automatizacion, integracion de IA, desarrollo full-stack y liderazgo tecnico en multiples industrias.",
+    description: "Mas de ocho años de experiencia progresiva abarcando automatizacion, integracion de IA, desarrollo full-stack y liderazgo tecnico en multiples industrias.",
     viewFullResume: "Ver Curriculum Completo",
   },
 }

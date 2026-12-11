@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     default: 'Esteban Montesinos | AI Automation Consultant & Software Engineer',
     template: '%s | Esteban Montesinos',
   },
-  description: 'AI automation consultant helping companies save $100K+ through intelligent workflow automation, LLM integration, and custom software development. 6+ years of experience in full-stack development and system architecture.',
+  description: 'AI automation consultant helping companies save $100K+ through intelligent workflow automation, LLM integration, and custom software development. 8+ years of experience in full-stack development and system architecture.',
   keywords: [
     'AI automation consultant',
     'LLM integration developer',
@@ -87,11 +87,6 @@ export const metadata: Metadata = {
       },
     ],
     apple: '/apple-icon.png',
-  },
-  verification: {
-    // Replace with the real verification string from
-    // https://search.google.com/search-console -> Settings -> Ownership verification -> HTML tag
-    google: 'REPLACE_WITH_REAL_GOOGLE_SEARCH_CONSOLE_CODE',
   },
 }
 
